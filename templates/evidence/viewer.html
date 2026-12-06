@@ -16,20 +16,21 @@
 
         body {
             font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
-            background: #f5f5f5;
+            background: #FCFCFA;
+            color: #1E293B;
             height: 100vh;
             overflow: hidden;
             display: flex;
             flex-direction: column;
-            /* keeps the graph clear of the fixed timeline bar */
-            padding-bottom: 58px;
+            padding-bottom: 0;
         }
 
         #header {
-            background: #2c3e50;
-            color: white;
+            background: #FFFFFF;
+            color: #1E293B;
             padding: 12px 20px 10px;
-            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            border-bottom: 1px solid #E2E8F0;
+            box-shadow: 0 1px 3px rgba(15,23,42,0.06);
             flex: 0 0 auto;
         }
 
@@ -41,7 +42,7 @@
 
         .status-badge {
             display: inline-block;
-            background: #27ae60;
+            background: #059669;
             color: white;
             padding: 4px 12px;
             border-radius: 12px;
@@ -59,18 +60,45 @@
         }
 
         #search {
-            padding: 8px 12px;
-            border: none;
-            border-radius: 4px;
-            font-size: 14px;
-            width: 280px;
+            flex: 1 1 100%;
+            width: auto;
+            min-width: 240px;
+            padding: 12px 16px;
+            border: 1px solid #CBD5E1;
+            border-radius: 6px;
+            font-size: 17px;
+            line-height: 1.2;
+            color: #1E293B;
+            background: #FFFFFF;
+        }
+
+        #search::placeholder {
+            color: #94A3B8;
+        }
+
+        #search:focus {
+            outline: none;
+            border-color: #4F46E5;
+            box-shadow: 0 0 0 3px rgba(79,70,229,0.18);
+        }
+
+        #search-status {
+            flex: 1 1 100%;
+            font-size: 12px;
+            color: #64748B;
+            line-height: 1.25;
+            min-height: 15px;
+            margin-top: -2px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
         }
 
         button {
             padding: 8px 14px;
-            border: none;
+            border: 1px solid #4338CA;
             border-radius: 4px;
-            background: #3498db;
+            background: #4F46E5;
             color: white;
             cursor: pointer;
             font-size: 14px;
@@ -78,7 +106,14 @@
         }
 
         button:hover {
-            background: #2980b9;
+            background: #4338CA;
+        }
+
+        button:disabled {
+            background: #CBD5E1;
+            border-color: #CBD5E1;
+            color: #64748B;
+            cursor: not-allowed;
         }
 
         button:active {
@@ -89,25 +124,44 @@
             font-size: 12px;
             text-transform: uppercase;
             letter-spacing: 0.05em;
-            color: #bdc3c7;
+            color: #64748B;
         }
 
-        #colour-mode {
+        #colour-mode,
+        #graph-select {
             padding: 7px 10px;
-            border: none;
+            border: 1px solid #CBD5E1;
             border-radius: 4px;
             font-size: 13px;
-            background: white;
-            color: #2c3e50;
+            background: #FFFFFF;
+            color: #1E293B;
+        }
+
+        #colour-mode-controls {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .mode-hidden {
+            display: none !important;
+        }
+
+        /* The same view switch floats on the canvas for phones, where the
+           chip bar is hidden behind the Filters button. Off on desktop. */
+        .view-float {
+            display: none;
         }
 
         /* ---- filter chips ---- */
         #chip-bar {
-            background: #34495e;
-            padding: 8px 20px;
+            background: #FFFFFF;
+            border-bottom: 1px solid #E2E8F0;
+            padding: 7px 20px;
             display: flex;
             flex-wrap: wrap;
-            gap: 14px;
+            row-gap: 7px;
+            column-gap: 14px;
             align-items: center;
             flex: 0 0 auto;
         }
@@ -123,7 +177,7 @@
             font-size: 11px;
             text-transform: uppercase;
             letter-spacing: 0.06em;
-            color: #95a5a6;
+            color: #64748B;
             margin-right: 2px;
         }
 
@@ -131,25 +185,56 @@
             padding: 4px 10px;
             border-radius: 12px;
             font-size: 12px;
-            border: 1px solid rgba(255,255,255,0.25);
-            background: rgba(255,255,255,0.08);
-            color: #ecf0f1;
+            border: 1px solid #CBD5E1;
+            background: #F8FAFC;
+            color: #475569;
             cursor: pointer;
             display: inline-flex;
             align-items: center;
             gap: 6px;
             transition: background 0.15s, border-color 0.15s, opacity 0.15s;
-            opacity: 0.55;
+            opacity: 0.65;
         }
 
         .chip:hover {
-            background: rgba(255,255,255,0.18);
+            background: #EEF2FF;
         }
 
         .chip.active {
             opacity: 1;
-            background: rgba(255,255,255,0.2);
-            border-color: rgba(255,255,255,0.6);
+            background: #FFFFFF;
+            border-color: #4F46E5;
+            color: #1E293B;
+        }
+
+        .entry-chip {
+            opacity: 1;
+            background: #FFFFFF;
+            border-color: #CBD5E1;
+            font-weight: 600;
+        }
+
+        .entry-chip:hover {
+            background: #EEF2FF;
+        }
+
+        .entry-chip.entry-active,
+        .entry-chip.entry-active:hover {
+            background: #4F46E5;
+            border-color: #4338CA;
+            color: #FFFFFF;
+        }
+
+        .view-chip {
+            opacity: 1;
+            font-weight: 600;
+        }
+
+        .view-chip.view-active,
+        .view-chip.view-active:hover {
+            background: #059669;
+            border-color: #047857;
+            color: #FFFFFF;
         }
 
         .chip .swatch {
@@ -169,9 +254,39 @@
 
         #graph {
             flex: 1;
-            background: white;
+            background: #FCFCFA;
             position: relative;
         }
+
+        #axis-overlay {
+            position: absolute;
+            inset: 0;
+            z-index: 4;
+            overflow: hidden;
+            pointer-events: none;
+            display: none;
+        }
+
+        #axis-overlay.axis-visible { display: block; }
+
+        #axis-overlay .axis-label {
+            position: absolute;
+            pointer-events: none;
+            white-space: nowrap;
+            font-size: 11px;
+            line-height: 1.2;
+            letter-spacing: 0.07em;
+            text-transform: uppercase;
+            color: #475569;
+            background: rgba(255,255,255,0.88);
+            border: 1px solid #E2E8F0;
+            border-radius: 3px;
+            padding: 2px 6px;
+        }
+
+        #axis-overlay .axis-lane { font-weight: 600; color: #334155; }
+        #axis-overlay .axis-across { transform: translateX(-50%); }
+        #axis-overlay .axis-down { transform: translateY(-50%); }
 
         /* ---- legend ---- */
         #legend {
@@ -179,13 +294,13 @@
             z-index: 5;
             top: 12px;
             left: 12px;
-            background: rgba(255,255,255,0.94);
-            border: 1px solid #e1e5e8;
+            background: #FFFFFF;
+            border: 1px solid #E2E8F0;
             border-radius: 6px;
             padding: 10px 12px;
             font-size: 12px;
-            color: #2c3e50;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+            color: #1E293B;
+            box-shadow: 0 2px 8px rgba(15,23,42,0.08);
             max-width: 240px;
             max-height: calc(100% - 120px);
             overflow-y: auto;
@@ -196,8 +311,14 @@
             font-size: 11px;
             text-transform: uppercase;
             letter-spacing: 0.06em;
-            color: #7f8c8d;
+            color: #64748B;
             margin-bottom: 6px;
+        }
+
+        /* In the ordered index the legend gives back width so the fit can
+           shift the grid clear of it. */
+        #legend.legend-index {
+            max-width: 200px;
         }
 
         #legend .legend-row {
@@ -231,19 +352,129 @@
         }
 
         #legend .legend-note {
-            color: #7f8c8d;
+            color: #64748B;
             font-size: 11px;
             line-height: 1.4;
             margin-top: 6px;
         }
 
+        #fruit-panel {
+            position: absolute;
+            z-index: 5;
+            top: 12px;
+            right: 12px;
+            width: 300px;
+            max-width: 42%;
+            max-height: calc(100% - 24px);
+            overflow-y: auto;
+            background: #FFFFFF;
+            border: 1px solid #E2E8F0;
+            border-radius: 6px;
+            padding: 10px 12px;
+            font-size: 12px;
+            color: #1E293B;
+            box-shadow: 0 2px 8px rgba(15,23,42,0.08);
+        }
+
+        #fruit-panel h4,
+        #legend h4.fruit-heading {
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: #64748B;
+            margin-bottom: 6px;
+        }
+
+        .fruit-note {
+            color: #64748B;
+            font-size: 11px;
+            line-height: 1.4;
+            margin-bottom: 6px;
+        }
+
+        .fruit-row {
+            display: flex;
+            gap: 8px;
+            align-items: flex-start;
+            width: 100%;
+            text-align: left;
+            background: none;
+            border: 0;
+            border-top: 1px solid #F1F5F9;
+            border-radius: 4px;
+            padding: 6px 4px;
+            font: inherit;
+            color: inherit;
+            cursor: pointer;
+        }
+
+        .fruit-row:hover {
+            background: #F8FAFC;
+        }
+
+        .fruit-rank {
+            flex: 0 0 auto;
+            width: 18px;
+            font-weight: 600;
+            color: #64748B;
+            font-size: 11px;
+            line-height: 1.5;
+        }
+
+        .fruit-swatch {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            flex: 0 0 auto;
+            margin-top: 4px;
+            border: 1px solid rgba(0,0,0,0.2);
+        }
+
+        .fruit-body {
+            flex: 1;
+            min-width: 0;
+            line-height: 1.35;
+        }
+
+        .fruit-tier {
+            display: block;
+            font-size: 10px;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: #64748B;
+            margin-top: 2px;
+        }
+
+        .readiness-pill {
+            display: inline-block;
+            padding: 3px 10px;
+            border-radius: 11px;
+            color: white;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .quoted-result {
+            background: #F8FAFC;
+            border-left: 3px solid #C1443C;
+            padding: 8px 10px;
+            margin-top: 4px;
+            font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+            font-size: 11px;
+            line-height: 1.45;
+            white-space: pre-wrap;
+            word-break: break-word;
+            overflow-x: auto;
+        }
+
         /* ---- details panel ---- */
         #details-panel {
             width: 380px;
-            background: white;
+            background: #FFFFFF;
+            border-left: 1px solid #E2E8F0;
             padding: 20px;
             overflow-y: auto;
-            box-shadow: -2px 0 10px rgba(0,0,0,0.1);
+            box-shadow: -2px 0 10px rgba(15,23,42,0.08);
             transition: transform 0.3s;
         }
 
@@ -372,9 +603,10 @@
         #breadcrumb {
             flex: 0 0 auto;
             padding: 8px 20px;
-            background: #ecf0f1;
+            background: #F8FAFC;
+            border-bottom: 1px solid #E2E8F0;
             font-size: 13px;
-            color: #7f8c8d;
+            color: #64748B;
             display: flex;
             align-items: center;
             gap: 8px;
@@ -383,34 +615,29 @@
         }
 
         #breadcrumb .breadcrumb-item {
-            color: #3498db;
+            color: #4F46E5;
             cursor: pointer;
             text-decoration: underline;
         }
 
         #breadcrumb .breadcrumb-item:hover {
-            color: #2980b9;
+            color: #4338CA;
         }
 
         #breadcrumb .breadcrumb-separator {
-            color: #95a5a6;
+            color: #94A3B8;
         }
 
-        /* ---- timeline ---- */
+        /* ---- timeline: one axis in the chip bar, not a bottom bar ---- */
         #timeline-bar {
-            position: fixed;
-            bottom: 0;
-            left: 0;
-            right: 0;
-            height: 58px;
-            background: #2c3e50;
-            color: #ecf0f1;
             display: flex;
             align-items: center;
-            gap: 14px;
-            padding: 0 20px;
-            z-index: 400;
-            box-shadow: 0 -2px 8px rgba(0,0,0,0.15);
+            gap: 10px;
+            flex: 1 1 320px;
+            min-width: 280px;
+            background: #FFFFFF;
+            color: #1E293B;
+            padding: 0;
         }
 
         #timeline-bar.disabled {
@@ -421,23 +648,27 @@
         #timeline {
             flex: 1;
             min-width: 120px;
-            accent-color: #27ae60;
+            accent-color: #059669;
             cursor: pointer;
         }
 
         #timeline-play {
-            background: #27ae60;
-            min-width: 74px;
+            background: #059669;
+            border-color: #047857;
+            min-width: 64px;
+            padding: 5px 12px;
+            font-size: 12px;
         }
 
         #timeline-play:hover {
-            background: #229954;
+            background: #047857;
         }
 
         #timeline-readout {
-            font-size: 13px;
-            min-width: 240px;
+            font-size: 12px;
+            min-width: 170px;
             line-height: 1.35;
+            color: #334155;
         }
 
         #timeline-date {
@@ -448,14 +679,14 @@
         #timeline-phase {
             display: block;
             font-size: 11px;
-            color: #bdc3c7;
+            color: #64748B;
         }
 
         #timeline-label {
             font-size: 11px;
             text-transform: uppercase;
             letter-spacing: 0.06em;
-            color: #95a5a6;
+            color: #64748B;
         }
 
         /* ---- overlays ---- */
@@ -480,7 +711,7 @@
 
         #toast {
             position: fixed;
-            bottom: 76px;
+            bottom: 24px;
             left: 50%;
             transform: translateX(-50%) translateY(12px);
             background: #2c3e50;
@@ -523,7 +754,7 @@
 
         #markdown-header {
             padding: 16px 20px;
-            background: #2c3e50;
+            background: #334155;
             color: white;
             display: flex;
             justify-content: space-between;
@@ -626,8 +857,8 @@
             text-align: left;
         }
         #markdown-content .md-anchor-hit {
-            background: #fff6d6;
-            box-shadow: -6px 0 0 #f1c40f;
+            background: #EEF2FF;
+            box-shadow: -6px 0 0 #4F46E5;
         }
 
         /* ---- chat panel ---- */
@@ -886,7 +1117,7 @@
         button:focus-visible,
         select:focus-visible,
         input:focus-visible {
-            outline: 3px solid #f1c40f;
+            outline: 3px solid #4F46E5;
             outline-offset: 2px;
         }
 
@@ -896,8 +1127,7 @@
            ===================================================================== */
         @media (max-width: 768px) {
             body {
-                /* matches the compacted #timeline-bar height below */
-                padding-bottom: 52px;
+                padding-bottom: 0;
             }
 
             /* ---- compact header: title + search + three disclosures ---- */
@@ -961,11 +1191,12 @@
                 gap: 4px;
                 padding: 8px 10px;
                 font-size: 13px;
-                background: #3d566e;
+                background: #334155;
+                border-color: #1E293B;
             }
 
             .mobile-toggle:hover {
-                background: #46617c;
+                background: #475569;
             }
 
             #filters-toggle { flex: 1 1 auto; }
@@ -979,9 +1210,9 @@
             }
 
             /* open state reads as an outline so it can coexist with the
-               "filters are narrowing the view" amber below */
+               "filters are narrowing the view" mark below */
             .mobile-toggle[aria-expanded="true"] {
-                box-shadow: inset 0 0 0 2px #ecf0f1;
+                box-shadow: inset 0 0 0 2px #FFFFFF;
             }
 
             .mobile-toggle.narrowed {
@@ -1005,10 +1236,10 @@
                 width: 232px;
                 max-width: calc(100vw - 24px);
                 padding: 10px;
-                background: #34495e;
-                border: 1px solid rgba(255,255,255,0.18);
+                background: #FFFFFF;
+                border: 1px solid #E2E8F0;
                 border-radius: 8px;
-                box-shadow: 0 8px 22px rgba(0,0,0,0.35);
+                box-shadow: 0 8px 22px rgba(15,23,42,0.18);
                 z-index: 80;
                 opacity: 0;
                 visibility: hidden;
@@ -1054,9 +1285,9 @@
                 overflow-y: auto;
                 -webkit-overflow-scrolling: touch;
                 padding: 12px;
-                background: #34495e;
-                border-bottom: 1px solid rgba(255,255,255,0.15);
-                box-shadow: 0 10px 24px rgba(0,0,0,0.35);
+                background: #FFFFFF;
+                border-bottom: 1px solid #E2E8F0;
+                box-shadow: 0 10px 24px rgba(15,23,42,0.18);
                 opacity: 0;
                 visibility: hidden;
                 transform: translateY(-8px);
@@ -1130,7 +1361,7 @@
                 position: fixed;
                 left: 0;
                 right: 0;
-                bottom: 52px;
+                bottom: 0;
                 width: auto;
                 max-height: 62vh;
                 display: flex;
@@ -1203,11 +1434,11 @@
                 min-height: 44px;
             }
 
-            /* ---- timeline: compacted, never removed ---- */
+            /* ---- timeline: one row inside the Filters disclosure ---- */
             #timeline-bar {
-                height: 52px;
+                flex: 1 1 auto;
+                min-width: 0;
                 gap: 8px;
-                padding: 0 10px;
             }
 
             #timeline-label {
@@ -1246,8 +1477,57 @@
             }
 
             #toast {
-                bottom: 66px;
+                bottom: 24px;
                 max-width: 86vw;
+            }
+
+            /* The ranked list rides inside the Legend disclosure on a phone;
+               its own panel has nowhere to go. */
+            #fruit-panel {
+                display: none !important;
+            }
+
+            /* The view switch floats on the canvas so it stays reachable
+               without opening Filters. */
+            .view-float {
+                display: none;
+                position: absolute;
+                z-index: 6;
+                bottom: 12px;
+                left: 50%;
+                transform: translateX(-50%);
+                gap: 6px;
+                background: #FFFFFF;
+                border: 1px solid #E2E8F0;
+                border-radius: 22px;
+                padding: 4px;
+                box-shadow: 0 2px 10px rgba(15,23,42,0.14);
+            }
+
+            .view-float.view-float-visible {
+                display: flex;
+            }
+
+            .view-float-chip {
+                min-height: 40px;
+                min-width: 64px;
+                border-radius: 18px;
+                border: 1px solid #CBD5E1;
+                background: #F8FAFC;
+                color: #475569;
+                font-size: 13px;
+                font-weight: 600;
+                padding: 8px 14px;
+            }
+
+            .view-float-chip.view-active {
+                background: #059669;
+                border-color: #047857;
+                color: #FFFFFF;
+            }
+
+            #legend.legend-index {
+                max-width: none;
             }
 
             /* ---- side panels: touch-sized controls ---- */
@@ -1289,13 +1569,23 @@
     <div id="header">
         <h1><span id="graph-title">Evidence Graph</span> <span id="live-badge" class="status-badge">LIVE</span></h1>
         <div id="controls">
-            <input type="text" id="search" placeholder="Search claims, descriptions, ids...">
+            <input type="text" id="search" autocomplete="off" spellcheck="false"
+                   aria-label="Search the index"
+                   placeholder="Search the index: a label, an id, or any word in a description">
+            <span id="search-status" aria-live="polite"></span>
+            <span class="control-label">View</span>
+            <select id="graph-select" onchange="selectGraph(this.value)" aria-label="Graph view">
+                <option value="evidence">Evidence</option>
+                <option value="threads">Threads</option>
+            </select>
             <div id="secondary-controls">
-                <span class="control-label">Colour by</span>
-                <select id="colour-mode" onchange="setColourMode(this.value)">
-                    <option value="status">Status</option>
-                    <option value="type">Type</option>
-                </select>
+                <span id="colour-mode-controls">
+                    <span class="control-label">Colour by</span>
+                    <select id="colour-mode" onchange="setColourMode(this.value)">
+                        <option value="status">Status</option>
+                        <option value="type">Type</option>
+                    </select>
+                </span>
                 <button id="btn-show-all" onclick="filterNodes('all')">Show All</button>
                 <button id="btn-reset" onclick="resetView()">Reset View</button>
                 <button id="btn-reload" onclick="reloadData()">Refresh Data</button>
@@ -1318,11 +1608,50 @@
 
     <div id="chip-bar">
         <div id="filters-panel">
+            <div class="chip-group" id="view-switch">
+                <span class="chip-group-label">Layout</span>
+                <button type="button" class="chip view-chip" id="view-network"
+                        aria-pressed="false" title="Force-directed: physics on, nothing pinned"
+                        onclick="setViewMode('network')">Network</button>
+                <button type="button" class="chip view-chip view-active" id="view-index"
+                        aria-pressed="true" title="Ordered grid: type across, date down"
+                        onclick="setViewMode('index')">Index</button>
+                <button type="button" class="chip view-chip" id="btn-explore"
+                        aria-pressed="false" title="Release the index into physics, or restore it"
+                        onclick="toggleExplore()">Explore</button>
+            </div>
+            <div class="chip-group" id="entry-points">
+                <span class="chip-group-label">Index</span>
+                <button type="button" class="chip entry-chip entry-active" id="entry-claims"
+                        onclick="applyEntryPoint('claims')">by claim</button>
+                <button type="button" class="chip entry-chip" id="entry-questions"
+                        onclick="applyEntryPoint('questions')">by question</button>
+                <button type="button" class="chip entry-chip" id="entry-open"
+                        onclick="applyEntryPoint('open')">what's open</button>
+                <button type="button" class="chip entry-chip" id="entry-changed"
+                        onclick="applyEntryPoint('changed')">what changed</button>
+                <button type="button" class="chip entry-chip" id="entry-blocked"
+                        onclick="applyEntryPoint('blocked')">what's blocked</button>
+                <button type="button" class="chip entry-chip" id="entry-everything"
+                        onclick="applyEntryPoint('everything')">everything</button>
+            </div>
             <div class="chip-group" id="status-chips">
                 <span class="chip-group-label">Status</span>
             </div>
             <div class="chip-group" id="type-chips">
                 <span class="chip-group-label">Type</span>
+            </div>
+            <div class="chip-group mode-hidden" id="readiness-chips">
+                <span class="chip-group-label">Readiness</span>
+            </div>
+            <div id="timeline-bar">
+                <span id="timeline-label">Timeline</span>
+                <button id="timeline-play" onclick="toggleTimelinePlay()">Play</button>
+                <input type="range" id="timeline" min="0" max="0" step="1" value="0" oninput="onTimelineInput(this.value)">
+                <div id="timeline-readout">
+                    <span id="timeline-date">--</span>
+                    <span id="timeline-phase">no dated entities</span>
+                </div>
             </div>
         </div>
     </div>
@@ -1333,23 +1662,23 @@
 
     <div id="container">
         <div id="graph">
+            <div id="axis-overlay" aria-hidden="true"></div>
             <div id="legend"></div>
+            <div id="fruit-panel" class="mode-hidden" aria-label="Low-hanging fruit"></div>
+            <div class="view-float mode-hidden" id="view-float">
+                <button type="button" class="view-float-chip" id="view-float-network"
+                        aria-pressed="false" title="Force-directed: physics on, nothing pinned"
+                        onclick="setViewMode('network')">Network</button>
+                <button type="button" class="view-float-chip view-active" id="view-float-index"
+                        aria-pressed="true" title="Ordered grid: type across, date down"
+                        onclick="setViewMode('index')">Index</button>
+            </div>
         </div>
         <div id="details-panel" class="hidden">
             <button type="button" id="details-close" aria-label="Close details"
                     title="Close details" onclick="closeDetailsPanel()">&times;</button>
             <h2 id="detail-title">Select a node</h2>
             <div id="detail-content"></div>
-        </div>
-    </div>
-
-    <div id="timeline-bar">
-        <span id="timeline-label">Timeline</span>
-        <button id="timeline-play" onclick="toggleTimelinePlay()">Play</button>
-        <input type="range" id="timeline" min="0" max="0" step="1" value="0" oninput="onTimelineInput(this.value)">
-        <div id="timeline-readout">
-            <span id="timeline-date">--</span>
-            <span id="timeline-phase">no dated entities</span>
         </div>
     </div>
 
@@ -1432,12 +1761,14 @@
             "hypothesis": "#6B4C8A",
             "finding": "#2E7D5B",
             "concept": "#5B7DB1",
+            "question": "#A8477A",
             "run": "#B9812F",
             "model": "#1F7A8C",
             "null-model": "#8A8F94",
             "doc": "#7F8C8D",
             "artefact": "#C77F3F",
             "prior-work": "#9B7BB8",
+            "blocker": "#6B4C8A",
             "default": "#7f8c8d"
         };
 
@@ -1446,6 +1777,7 @@
             "hypothesis": "diamond",
             "finding": "dot",
             "concept": "hexagon",
+            "question": "circle",
             "run": "square",
             "model": "triangle",
             "null-model": "triangleDown",
@@ -1480,6 +1812,8 @@
             "builds-on":      { color: "#B0B7BC", dashes: false,  arrows: "to", width: 1 },
             "cites":          { color: "#B0B7BC", dashes: false,  arrows: "to", width: 1 },
             "relates-to":     { color: "#B0B7BC", dashes: false,  arrows: "to", width: 1 },
+            "blocks":         { color: "#A8477A", dashes: [6, 3], arrows: "to", width: 2 },
+            "blocked-by":     { color: "#A8477A", dashes: [6, 3], arrows: "to", width: 2 },
             "default":        { color: "#B0B7BC", dashes: false,  arrows: "to", width: 2 }
         };
 
@@ -1496,13 +1830,143 @@
         // knows about - it is never used to decide whether a status is allowed.
         // Statuses found in the data but absent here are appended, not discarded.
         const STATUS_ORDER = ['supported', 'refuted', 'not-supported', 'qualified', 'retired', 'corrected', 'open', 'untested'];
-        const TYPE_ORDER = ['hypothesis', 'finding', 'concept', 'run', 'model', 'null-model', 'doc', 'artefact', 'prior-work'];
+        const TYPE_ORDER = ['hypothesis', 'finding', 'concept', 'question', 'run', 'model', 'null-model', 'doc', 'artefact', 'prior-work', 'blocker'];
 
         const EPISTEMIC_TYPES = ['supports', 'refutes', 'qualifies', 'corrects', 'retires', 'supersedes', 'tests'];
         const STRUCTURAL_TYPES = ['produced-by', 'run-on', 'evidenced-by', 'documented-in'];
-        const ASSOCIATIVE_TYPES = ['analogous-to', 'breaks-down-at', 'builds-on', 'cites', 'relates-to'];
+        const ASSOCIATIVE_TYPES = ['analogous-to', 'breaks-down-at', 'builds-on', 'cites', 'relates-to', 'blocks', 'blocked-by'];
         // Edge types the evidence-chain walker will follow.
         const CHAIN_TYPES = EPISTEMIC_TYPES.concat(STRUCTURAL_TYPES);
+
+        // =====================================================================
+        // Ordered arrival (the index grid).
+        //
+        // The graph opens as an index, not as a physics cloud. One lane per
+        // entity type across, assertion date down, nodes sorted by id inside
+        // one (type, date) cell. Positions are a pure function of the data
+        // plus the viewport class (wide or narrow), pinned with fixed, so
+        // two loads put every node on the same integer coordinates and
+        // nothing moves while the reader is reading. Explore releases the
+        // pins; Back to the index recomputes the same integers.
+        //
+        // The grid pitch is a multiple of the label size, not a round number:
+        // fit-to-extent divides by the pitch, so a pitch chosen without
+        // regard to the text renders the index at an unreadable size. Change
+        // the label constants and let the pitch follow.
+        // =====================================================================
+        const ORDERED_LANES = [
+            'hypothesis', 'finding', 'question', 'concept',
+            'run', 'model', 'null-model',
+            'doc', 'artefact', 'prior-work', 'blocker'
+        ];
+        const ORDERED_CLAIM_TYPES = ['hypothesis', 'finding', 'question', 'concept'];
+        const ORDERED_TARGET_LABEL_PX = 11;
+        const ORDERED_FONT = 14;
+        const ORDERED_FONT_SMALL = 12;
+        const ORDERED_LABEL_EMS = 6.5;
+        const ORDERED_LABEL_LINES = 2;
+        const ORDERED_LABEL_CHARS = 20;
+        const ORDERED_NODE_EMS = 0.6;
+        const ORDERED_LABEL_WIDTH = Math.round(ORDERED_FONT * ORDERED_LABEL_EMS);
+        const ORDERED_LABEL_HEIGHT = Math.round(ORDERED_FONT * 1.25 * ORDERED_LABEL_LINES);
+        const ORDERED_NODE_MAX = Math.round(ORDERED_FONT * ORDERED_NODE_EMS);
+        const ORDERED_NODE_MIN = Math.round(ORDERED_FONT * 0.36);
+        const ORDERED_NODE_REF = 24;
+        const ORDERED_COL = ORDERED_LABEL_WIDTH + Math.round(ORDERED_FONT * 0.6);
+        const ORDERED_ROW = ORDERED_LABEL_HEIGHT + 2 * ORDERED_NODE_MAX + Math.round(ORDERED_FONT * 0.35);
+        const ORDERED_LANE_GAP = Math.round(ORDERED_COL / 3);
+        const ORDERED_DATE_GAP = Math.round(ORDERED_ROW / 3);
+        const ORDERED_MAX_LANE_COLS = 8;
+        const ORDERED_CELL_ROWS = 3;
+        // Shapes that draw their label inside and grow to fit it.
+        const LABEL_INSIDE_SHAPES = ['box', 'circle', 'database', 'ellipse', 'text'];
+        const ORDERED_INSIDE_LABEL_CHARS = 10;
+        const ORDERED_INSIDE_LABEL_WIDTH = Math.round(ORDERED_FONT * 3.2);
+        const NETWORK_INSIDE_LABEL_WIDTH = 130;
+        // Narrow screens get a transposed grid (type down, date across) with
+        // no captions: a phone canvas cannot hold a fully labelled index at
+        // a readable size, so text arrives through search and tapping. The
+        // switch is the viewport class, never a continuous measurement.
+        const ORDERED_NARROW_NODE_MAX = Math.round(ORDERED_FONT * 1.1);
+        const ORDERED_NARROW_BAND_PITCH = Math.round(ORDERED_NARROW_NODE_MAX * 2.9);
+        const ORDERED_NARROW_LANE_PITCH = Math.round(ORDERED_NARROW_NODE_MAX * 4.0);
+        const ORDERED_NARROW_LANE_GAP = Math.round(ORDERED_NARROW_LANE_PITCH * 0.40);
+        const ORDERED_NARROW_DATE_GAP = Math.round(ORDERED_NARROW_BAND_PITCH * 0.40);
+        const ORDERED_NARROW_INSIDE_WIDTH = 2 * ORDERED_NARROW_NODE_MAX - 10;
+        const ORDERED_NARROW_BLANK_LABEL = ' ';
+        const NARROW_EDGE_SCALE = ORDERED_NARROW_NODE_MAX / ORDERED_NODE_REF;
+        const ORDERED_EDGE_QUIET_OPACITY = 0.07;
+        const VIEW_NETWORK = 'network';
+        const VIEW_INDEX = 'index';
+
+        // =====================================================================
+        // Threads view: readiness vocabulary.
+        //
+        // The evidence view colours by whether a claim stands. The Threads
+        // view colours the same nodes by whether work on them can move and
+        // what it would cost. The classes come from _data/threads.json; the
+        // viewer classifies nothing on its own. Neutral covers everything
+        // the file does not mention: de-emphasised, never hidden.
+        // =====================================================================
+        const READINESS_ORDER = [
+            'answered-unrecorded', 'unblocked', 'answerable-from-disk',
+            'needs-compute', 'blocked', 'frontier', 'undeveloped', 'neutral'
+        ];
+        const READINESS = {
+            'answered-unrecorded': {
+                label: 'answered, unrecorded',
+                colour: '#C1443C',
+                note: 'the evidence is already on disk; the record has not caught up'
+            },
+            'unblocked': {
+                label: 'unblocked',
+                colour: '#2E7D5B',
+                note: 'was blocked; the blocker no longer holds on disk'
+            },
+            'answerable-from-disk': {
+                label: 'answerable from disk',
+                colour: '#1F7A8C',
+                note: 'inputs are committed; the answer has not been extracted yet'
+            },
+            'needs-compute': {
+                label: 'needs compute',
+                colour: '#B9812F',
+                note: 'open, and answering it takes a fresh run'
+            },
+            'blocked': {
+                label: 'blocked',
+                colour: '#6B4C8A',
+                note: 'a named blocker still holds, or cannot be settled from the tree'
+            },
+            'frontier': {
+                label: 'frontier',
+                colour: '#5B7DB1',
+                note: 'nothing downstream: no incoming corrects, supersedes, qualifies or builds-on'
+            },
+            'undeveloped': {
+                label: 'undeveloped',
+                colour: '#8A6B4C',
+                note: 'introduced and dropped: low degree, or no epistemic edge at all'
+            },
+            'neutral': {
+                label: 'not an open thread',
+                colour: '#C7CCD1',
+                note: 'the file says nothing about this node; de-emphasised, still clickable'
+            }
+        };
+        // Verdict values used in threads.json open_threads entries, mapped
+        // onto the readiness classes. cannot-determine is absent on purpose:
+        // it resolves to blocked or unblocked from the named blockers.
+        const VERDICT_READINESS = {
+            'answered-on-disk': 'answered-unrecorded',
+            'newly-unblocked': 'unblocked',
+            'answerable-from-disk': 'answerable-from-disk',
+            'needs-compute': 'needs-compute',
+            'still-blocked': 'blocked'
+        };
+        const GATE_EDGE_STYLE = { color: '#6B4C8A', dashes: [9, 5], arrows: 'to', width: 4 };
+        const GATE_EDGE_TYPES = ['blocks', 'blocked-by'];
+        const CHANGED_EDGE_TYPES = ['corrects', 'retires', 'supersedes'];
 
         const RETIRED_COLOR = '#8A8F94';
         const RETIRED_OPACITY = 0.35;
@@ -1545,6 +2009,32 @@
         // reliably switch layout families via setOptions, so a change here
         // forces a clean rebuild rather than a setData().
         let networkLayoutSignature = null;
+
+        // Which reading is on screen: evidence (colour by status) or threads
+        // (colour by readiness, same nodes). The ordered index exists in
+        // both; exploreMode says whether physics or the grid is showing.
+        let renderMode = 'evidence';
+        let orderedLayoutActive = false;
+        let orderedLayout = null;
+        let exploreMode = false;
+        let edgeFocusNodeId = null;
+        let edgeEmphasisSignature = null;
+        let edgeWeightSignature = null;
+
+        // threads.json read for the entry points. Separate from the Threads
+        // view state below so the front matter cannot be mistaken for a
+        // Threads overlay that failed to clear.
+        let indexOverlay = null;
+        let indexOverlayTried = false;
+        let entryPointIds = {};
+        let activeEntryPoint = 'claims';
+
+        let threadsReport = null;
+        let threadsInfo = {};
+        let threadsBlockers = [];
+        let threadsHubs = [];
+        let threadsFruit = [];
+        let activeReadiness = {};
 
         // ---- small helpers -------------------------------------------------
         function esc(value) {
@@ -1772,13 +2262,25 @@
         // The Filters button carries its own status line: with the panel shut a
         // user must still be able to see that the view is being narrowed, or
         // missing nodes look like missing data.
-        function updateFilterSummary() {
-            const statuses = Object.keys(activeStatuses || {});
-            const types = Object.keys(activeTypes || {});
-            const total = statuses.length + types.length;
+        function activeFilterCounts() {
+            const groups = (renderMode === 'threads')
+                ? [activeReadiness, activeTypes]
+                : [activeStatuses, activeTypes];
+            let total = 0;
             let on = 0;
-            statuses.forEach(function (s) { if (activeStatuses[s] !== false) on++; });
-            types.forEach(function (t) { if (activeTypes[t] !== false) on++; });
+            groups.forEach(function (group) {
+                Object.keys(group || {}).forEach(function (key) {
+                    total += 1;
+                    if (group[key] !== false) on += 1;
+                });
+            });
+            return { on: on, total: total };
+        }
+
+        function updateFilterSummary() {
+            const counted = activeFilterCounts();
+            const total = counted.total;
+            const on = counted.on;
             const narrowed = total > 0 && on < total;
 
             const count = document.getElementById('filters-count');
@@ -1944,6 +2446,266 @@
             });
 
             return edges;
+        }
+
+        // =====================================================================
+        // Threads view.
+        //
+        // Same nodes as the evidence graph, recoloured by readiness from
+        // _data/threads.json. The viewer renders what the file says,
+        // including its own wording as the justification. A blocker that
+        // gates several claims becomes a hub; blockers with no node of
+        // their own are synthesised so the fan-out is visible. A ranked
+        // list carries the cheapest work first. No layoutOverride: Threads
+        // uses the same ordered arrival as evidence, so there is nothing
+        // to leak when switching back.
+        // =====================================================================
+        function asArray(value) {
+            return Array.isArray(value) ? value : [];
+        }
+
+        function refIdOf(entry) {
+            if (typeof entry === 'string') return entry;
+            if (!entry || typeof entry !== 'object') return null;
+            const keys = ['claim', 'claim_id', 'node', 'node_id', 'id'];
+            for (let i = 0; i < keys.length; i++) {
+                const value = entry[keys[i]];
+                if (typeof value === 'string' && value) return value;
+            }
+            return null;
+        }
+
+        function truncate(text, max) {
+            const s = String(text || '');
+            return s.length > max ? s.slice(0, max - 1) + '…' : s;
+        }
+
+        function readinessColour(key) {
+            return (READINESS[key] || READINESS.neutral).colour;
+        }
+
+        function readinessLabel(key) {
+            return (READINESS[key] || READINESS.neutral).label;
+        }
+
+        function readinessOf(node) {
+            if (!node) return 'neutral';
+            const info = threadsInfo[node.id];
+            return (info && info.readiness) || 'neutral';
+        }
+
+        function readinessCounts() {
+            const counts = {};
+            READINESS_ORDER.forEach(function (key) { counts[key] = 0; });
+            allNodes.forEach(function (node) {
+                const key = readinessOf(node);
+                counts[key] = (counts[key] || 0) + 1;
+            });
+            return counts;
+        }
+
+        // A missing overlay is a degraded Threads view, never a broken
+        // viewer: warn once, colour everything neutral, say so in the
+        // legend. Never console.error for an absent optional file.
+        async function loadThreadsReport() {
+            try {
+                const response = await fetch('_data/threads.json');
+                if (!response.ok) throw new Error(response.status + ' ' + response.statusText);
+                const payload = await response.json();
+                if (!payload || typeof payload !== 'object') throw new Error('not a JSON object');
+                return payload;
+            } catch (error) {
+                console.warn('Threads overlay unavailable (_data/threads.json): ' + error.message +
+                    '. Rendering the evidence nodes with no readiness.');
+                return null;
+            }
+        }
+
+        function blockerNodeId(blocker, known) {
+            const key = String((blocker && (blocker.key || blocker.id)) || '');
+            if (known[key]) return key;
+            const stripped = key.replace(/^node-/, '');
+            if (known[stripped]) return stripped;
+            return 'threads-blocker-' + key;
+        }
+
+        // true means the blocker still holds, false means it is resolved
+        // on disk, null means the file does not settle it.
+        function blockerHolds(blocker) {
+            const resolved = (blocker || {}).resolution || {};
+            if (resolved.holds === true || resolved.holds === false) return resolved.holds;
+            if (blocker && (blocker.still_holds === true || blocker.still_holds === false)) {
+                return blocker.still_holds;
+            }
+            if (blocker && (blocker.holds === true || blocker.holds === false)) {
+                return blocker.holds;
+            }
+            return null;
+        }
+
+        function blockerStateWord(blocker) {
+            const holds = blockerHolds(blocker);
+            if (holds === false) return 'resolved on disk';
+            if (holds === true) return 'still holds';
+            return 'cannot be settled from the tree';
+        }
+
+        function clearThreadsState() {
+            threadsReport = null;
+            threadsInfo = {};
+            threadsBlockers = [];
+            threadsHubs = [];
+            threadsFruit = [];
+        }
+
+        function buildThreadsModel(report, known) {
+            threadsInfo = {};
+            threadsBlockers = [];
+            threadsHubs = [];
+            threadsFruit = [];
+            if (!report) return;
+
+            function slot(id) {
+                if (!threadsInfo[id]) {
+                    threadsInfo[id] = { id: id, readiness: null, blockers: [], gates: null };
+                }
+                return threadsInfo[id];
+            }
+            function blockerGates(raw) {
+                let gates = raw.gates;
+                if (gates === undefined || gates === null) gates = raw.claims || raw.gated || [];
+                return asArray(gates);
+            }
+
+            // Blockers first: every later section can point at one.
+            asArray(report.blockers).forEach(function (raw) {
+                if (!raw || !(raw.key || raw.id)) return;
+                const rec = Object.assign({}, raw);
+                rec.key = raw.key || raw.id;
+                rec.gates = blockerGates(raw);
+                rec.nodeId = blockerNodeId(raw, known);
+                rec.synthetic = !known[rec.nodeId];
+                rec.holds = blockerHolds(raw);
+                threadsBlockers.push(rec);
+                if (rec.synthetic) threadsHubs.push(rec);
+                slot(rec.nodeId).gates = rec;
+                rec.gates.forEach(function (gate) {
+                    const claimId = refIdOf(gate);
+                    if (claimId) slot(claimId).blockers.push(rec);
+                });
+            });
+
+            // The verdict per open thread is the primary signal. A direct
+            // readiness value on the entry wins over the verdict mapping.
+            asArray(report.open_threads).forEach(function (thread) {
+                const claimId = refIdOf(thread);
+                if (!claimId) return;
+                const s = slot(claimId);
+                s.openThread = (thread && typeof thread === 'object') ? thread : { claim: claimId };
+                let key = null;
+                if (thread && typeof thread === 'object') {
+                    if (READINESS[thread.readiness]) key = thread.readiness;
+                    else if (READINESS[thread.verdict]) key = thread.verdict;
+                    else key = VERDICT_READINESS[thread.verdict] || null;
+                }
+                const allClear = s.blockers.length > 0 && s.blockers.every(function (b) {
+                    return b.holds === false;
+                });
+                if (!key && s.blockers.length) key = allClear ? 'unblocked' : 'blocked';
+                if (key === 'blocked' && allClear) key = 'unblocked';
+                if (key) s.readiness = key;
+            });
+
+            // Answered but unrecorded outranks everything else, but only
+            // when the file actually quotes a result.
+            asArray(report.answered_but_unrecorded).forEach(function (entry) {
+                const claimId = refIdOf(entry);
+                if (!claimId) return;
+                const s = slot(claimId);
+                s.answered = (entry && typeof entry === 'object') ? entry : { claim: claimId };
+                const quoted = s.answered.quoted_result;
+                const proven = (Array.isArray(quoted) && quoted.length > 0) ||
+                    (typeof quoted === 'string' && quoted.length > 0) ||
+                    /^answered-on-disk/.test(String(s.answered.assessment || ''));
+                if (proven) s.readiness = 'answered-unrecorded';
+            });
+
+            asArray(report.frontier).forEach(function (entry) {
+                const claimId = refIdOf(entry);
+                if (!claimId) return;
+                const s = slot(claimId);
+                s.frontier = (entry && typeof entry === 'object') ? entry : { claim: claimId };
+                if (!s.readiness) s.readiness = 'frontier';
+            });
+
+            const undeveloped = report.undeveloped || {};
+            const undevLists = Array.isArray(undeveloped)
+                ? [{ key: 'thin', items: undeveloped }]
+                : [{ key: 'thin', items: undeveloped.thin_concepts },
+                   { key: 'silent', items: undeveloped.silent_claims },
+                   { key: 'thin', items: undeveloped.claims }];
+            undevLists.forEach(function (group) {
+                asArray(group.items).forEach(function (entry) {
+                    const claimId = refIdOf(entry);
+                    if (!claimId) return;
+                    const s = slot(claimId);
+                    s[group.key] = (entry && typeof entry === 'object') ? entry : { claim: claimId };
+                    if (!s.readiness) s.readiness = 'undeveloped';
+                });
+            });
+
+            // A blocker node is coloured by the gate itself.
+            threadsBlockers.forEach(function (b) {
+                const s = slot(b.nodeId);
+                if (b.holds === false) {
+                    if (!s.readiness || s.readiness === 'blocked') s.readiness = 'unblocked';
+                } else if (!s.readiness) {
+                    s.readiness = 'blocked';
+                }
+            });
+
+            asArray(report.execution_ledger).forEach(function (entry) {
+                if (!entry) return;
+                const runId = entry.run || entry.run_id || entry.id;
+                if (runId) slot(runId).ledger = entry;
+            });
+
+            asArray(report.low_hanging_fruit).forEach(function (entry) {
+                const claimId = refIdOf(entry);
+                if (!claimId) return;
+                const rec = (entry && typeof entry === 'object')
+                    ? Object.assign({}, entry, { claim: claimId })
+                    : { claim: claimId };
+                slot(claimId).fruit = rec;
+                threadsFruit.push(rec);
+            });
+            threadsFruit.sort(function (a, b) {
+                return (Number(a.rank) || 0) - (Number(b.rank) || 0);
+            });
+
+            // Extra thread lists use the same claim references.
+            asArray(report.threads).forEach(function (thread) {
+                const claimId = refIdOf(thread);
+                if (!claimId || slot(claimId).openThread) return;
+                slot(claimId).openThread = (thread && typeof thread === 'object') ? thread : { claim: claimId };
+            });
+
+            // Direct maps fill any remaining gaps.
+            const directMaps = [report.readiness, report.nodes];
+            directMaps.forEach(function (map) {
+                if (!map || typeof map !== 'object' || Array.isArray(map)) return;
+                Object.keys(map).forEach(function (nodeId) {
+                    const value = map[nodeId];
+                    let key = null;
+                    if (typeof value === 'string') {
+                        key = READINESS[value] ? value : (VERDICT_READINESS[value] || null);
+                    } else if (value && typeof value === 'object') {
+                        const inner = value.readiness || value.verdict;
+                        key = READINESS[inner] ? inner : (VERDICT_READINESS[inner] || null);
+                    }
+                    if (key && !slot(nodeId).readiness) slot(nodeId).readiness = key;
+                });
+            });
         }
 
         function buildIndexes() {

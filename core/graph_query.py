@@ -602,6 +602,13 @@ def build_parser() -> argparse.ArgumentParser:
         default=None,
         help="Path to threads.json for open and blocked slices",
     )
+    # Accepted in any position. main() strips the flag before parsing, so
+    # it also works after the subcommand, where argparse would not see it.
+    parser.add_argument(
+        "--json",
+        action="store_true",
+        help="Emit machine-readable JSON instead of plain text",
+    )
     sub = parser.add_subparsers(dest="command", required=True)
 
     sub.add_parser("summary", help="Counts by type, status and edge family")

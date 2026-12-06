@@ -108,6 +108,10 @@ Choose the template that fits your use case:
 
 Claims carry an epistemic **status** (`supported`, `refuted`, `not-supported`, `qualified`, `retired`, `corrected`, `open`, `untested` — `not-supported` being the null result, distinct from a refutation) and edges carry **force** — `supports`/`refutes`/`qualifies`/`corrects`/`retires`/`supersedes`/`tests` — so the graph records not just what connects to what but what a result *did* to a prior belief. A timeline scrubber replays the programme by `asserted`/`retired` date.
 
+The evidence viewer opens as a deterministic ordered index. Entity type runs across the canvas and assertion date runs down it, with every node pinned to a coordinate computed from the data alone. An Explore control releases the index into physics, and Back to the index restores the exact same coordinates. Index entry chips open the graph by claim, by question, on what is open, on what changed, or on what is blocked. Search covers labels, ids, descriptions and paths, with a live count of how much of the graph is on screen. An optional Threads view recolours the same nodes by readiness taken from `_data/threads.json`, draws shared blockers as hubs, and lists the cheapest open work first. When that file is absent the view still draws with every node neutral. On narrow screens the filters and legend sit behind toggle buttons, node details open as a bottom sheet, and Escape closes the open panel.
+
+Two command line tools support evidence graphs in scripts and in CI. `python -m core.validate_evidence ENTITIES_JSON` checks ids, edge endpoints, the type, status and edge vocabularies, dates, and, with `--root`, local file references and hashes. With `--threads` it also checks that report references resolve. `python -m core.graph_query ENTITIES_JSON COMMAND` prints a summary, shows one node, searches text, walks recorded edges with `trail`, or lists a named `slice` of nodes. Both tools use only the Python standard library. The query tool accepts `--json` for machine readable output. See the evidence template readme for the full reference.
+
 ### ⚙️ Generic
 **For:** Custom domains not covered above
 

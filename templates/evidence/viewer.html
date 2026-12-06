@@ -16,20 +16,21 @@
 
         body {
             font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
-            background: #f5f5f5;
+            background: #FCFCFA;
+            color: #1E293B;
             height: 100vh;
             overflow: hidden;
             display: flex;
             flex-direction: column;
-            /* keeps the graph clear of the fixed timeline bar */
-            padding-bottom: 58px;
+            padding-bottom: 0;
         }
 
         #header {
-            background: #2c3e50;
-            color: white;
+            background: #FFFFFF;
+            color: #1E293B;
             padding: 12px 20px 10px;
-            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            border-bottom: 1px solid #E2E8F0;
+            box-shadow: 0 1px 3px rgba(15,23,42,0.06);
             flex: 0 0 auto;
         }
 
@@ -41,7 +42,7 @@
 
         .status-badge {
             display: inline-block;
-            background: #27ae60;
+            background: #059669;
             color: white;
             padding: 4px 12px;
             border-radius: 12px;
@@ -59,18 +60,45 @@
         }
 
         #search {
-            padding: 8px 12px;
-            border: none;
-            border-radius: 4px;
-            font-size: 14px;
-            width: 280px;
+            flex: 1 1 100%;
+            width: auto;
+            min-width: 240px;
+            padding: 12px 16px;
+            border: 1px solid #CBD5E1;
+            border-radius: 6px;
+            font-size: 17px;
+            line-height: 1.2;
+            color: #1E293B;
+            background: #FFFFFF;
+        }
+
+        #search::placeholder {
+            color: #94A3B8;
+        }
+
+        #search:focus {
+            outline: none;
+            border-color: #4F46E5;
+            box-shadow: 0 0 0 3px rgba(79,70,229,0.18);
+        }
+
+        #search-status {
+            flex: 1 1 100%;
+            font-size: 12px;
+            color: #64748B;
+            line-height: 1.25;
+            min-height: 15px;
+            margin-top: -2px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
         }
 
         button {
             padding: 8px 14px;
-            border: none;
+            border: 1px solid #4338CA;
             border-radius: 4px;
-            background: #3498db;
+            background: #4F46E5;
             color: white;
             cursor: pointer;
             font-size: 14px;
@@ -78,7 +106,14 @@
         }
 
         button:hover {
-            background: #2980b9;
+            background: #4338CA;
+        }
+
+        button:disabled {
+            background: #CBD5E1;
+            border-color: #CBD5E1;
+            color: #64748B;
+            cursor: not-allowed;
         }
 
         button:active {
@@ -89,25 +124,44 @@
             font-size: 12px;
             text-transform: uppercase;
             letter-spacing: 0.05em;
-            color: #bdc3c7;
+            color: #64748B;
         }
 
-        #colour-mode {
+        #colour-mode,
+        #graph-select {
             padding: 7px 10px;
-            border: none;
+            border: 1px solid #CBD5E1;
             border-radius: 4px;
             font-size: 13px;
-            background: white;
-            color: #2c3e50;
+            background: #FFFFFF;
+            color: #1E293B;
+        }
+
+        #colour-mode-controls {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .mode-hidden {
+            display: none !important;
+        }
+
+        /* The same view switch floats on the canvas for phones, where the
+           chip bar is hidden behind the Filters button. Off on desktop. */
+        .view-float {
+            display: none;
         }
 
         /* ---- filter chips ---- */
         #chip-bar {
-            background: #34495e;
-            padding: 8px 20px;
+            background: #FFFFFF;
+            border-bottom: 1px solid #E2E8F0;
+            padding: 7px 20px;
             display: flex;
             flex-wrap: wrap;
-            gap: 14px;
+            row-gap: 7px;
+            column-gap: 14px;
             align-items: center;
             flex: 0 0 auto;
         }
@@ -123,7 +177,7 @@
             font-size: 11px;
             text-transform: uppercase;
             letter-spacing: 0.06em;
-            color: #95a5a6;
+            color: #64748B;
             margin-right: 2px;
         }
 
@@ -131,25 +185,56 @@
             padding: 4px 10px;
             border-radius: 12px;
             font-size: 12px;
-            border: 1px solid rgba(255,255,255,0.25);
-            background: rgba(255,255,255,0.08);
-            color: #ecf0f1;
+            border: 1px solid #CBD5E1;
+            background: #F8FAFC;
+            color: #475569;
             cursor: pointer;
             display: inline-flex;
             align-items: center;
             gap: 6px;
             transition: background 0.15s, border-color 0.15s, opacity 0.15s;
-            opacity: 0.55;
+            opacity: 0.65;
         }
 
         .chip:hover {
-            background: rgba(255,255,255,0.18);
+            background: #EEF2FF;
         }
 
         .chip.active {
             opacity: 1;
-            background: rgba(255,255,255,0.2);
-            border-color: rgba(255,255,255,0.6);
+            background: #FFFFFF;
+            border-color: #4F46E5;
+            color: #1E293B;
+        }
+
+        .entry-chip {
+            opacity: 1;
+            background: #FFFFFF;
+            border-color: #CBD5E1;
+            font-weight: 600;
+        }
+
+        .entry-chip:hover {
+            background: #EEF2FF;
+        }
+
+        .entry-chip.entry-active,
+        .entry-chip.entry-active:hover {
+            background: #4F46E5;
+            border-color: #4338CA;
+            color: #FFFFFF;
+        }
+
+        .view-chip {
+            opacity: 1;
+            font-weight: 600;
+        }
+
+        .view-chip.view-active,
+        .view-chip.view-active:hover {
+            background: #059669;
+            border-color: #047857;
+            color: #FFFFFF;
         }
 
         .chip .swatch {
@@ -169,9 +254,39 @@
 
         #graph {
             flex: 1;
-            background: white;
+            background: #FCFCFA;
             position: relative;
         }
+
+        #axis-overlay {
+            position: absolute;
+            inset: 0;
+            z-index: 4;
+            overflow: hidden;
+            pointer-events: none;
+            display: none;
+        }
+
+        #axis-overlay.axis-visible { display: block; }
+
+        #axis-overlay .axis-label {
+            position: absolute;
+            pointer-events: none;
+            white-space: nowrap;
+            font-size: 11px;
+            line-height: 1.2;
+            letter-spacing: 0.07em;
+            text-transform: uppercase;
+            color: #475569;
+            background: rgba(255,255,255,0.88);
+            border: 1px solid #E2E8F0;
+            border-radius: 3px;
+            padding: 2px 6px;
+        }
+
+        #axis-overlay .axis-lane { font-weight: 600; color: #334155; }
+        #axis-overlay .axis-across { transform: translateX(-50%); }
+        #axis-overlay .axis-down { transform: translateY(-50%); }
 
         /* ---- legend ---- */
         #legend {
@@ -179,13 +294,13 @@
             z-index: 5;
             top: 12px;
             left: 12px;
-            background: rgba(255,255,255,0.94);
-            border: 1px solid #e1e5e8;
+            background: #FFFFFF;
+            border: 1px solid #E2E8F0;
             border-radius: 6px;
             padding: 10px 12px;
             font-size: 12px;
-            color: #2c3e50;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+            color: #1E293B;
+            box-shadow: 0 2px 8px rgba(15,23,42,0.08);
             max-width: 240px;
             max-height: calc(100% - 120px);
             overflow-y: auto;
@@ -196,8 +311,14 @@
             font-size: 11px;
             text-transform: uppercase;
             letter-spacing: 0.06em;
-            color: #7f8c8d;
+            color: #64748B;
             margin-bottom: 6px;
+        }
+
+        /* In the ordered index the legend gives back width so the fit can
+           shift the grid clear of it. */
+        #legend.legend-index {
+            max-width: 200px;
         }
 
         #legend .legend-row {
@@ -231,19 +352,129 @@
         }
 
         #legend .legend-note {
-            color: #7f8c8d;
+            color: #64748B;
             font-size: 11px;
             line-height: 1.4;
             margin-top: 6px;
         }
 
+        #fruit-panel {
+            position: absolute;
+            z-index: 5;
+            top: 12px;
+            right: 12px;
+            width: 300px;
+            max-width: 42%;
+            max-height: calc(100% - 24px);
+            overflow-y: auto;
+            background: #FFFFFF;
+            border: 1px solid #E2E8F0;
+            border-radius: 6px;
+            padding: 10px 12px;
+            font-size: 12px;
+            color: #1E293B;
+            box-shadow: 0 2px 8px rgba(15,23,42,0.08);
+        }
+
+        #fruit-panel h4,
+        #legend h4.fruit-heading {
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: #64748B;
+            margin-bottom: 6px;
+        }
+
+        .fruit-note {
+            color: #64748B;
+            font-size: 11px;
+            line-height: 1.4;
+            margin-bottom: 6px;
+        }
+
+        .fruit-row {
+            display: flex;
+            gap: 8px;
+            align-items: flex-start;
+            width: 100%;
+            text-align: left;
+            background: none;
+            border: 0;
+            border-top: 1px solid #F1F5F9;
+            border-radius: 4px;
+            padding: 6px 4px;
+            font: inherit;
+            color: inherit;
+            cursor: pointer;
+        }
+
+        .fruit-row:hover {
+            background: #F8FAFC;
+        }
+
+        .fruit-rank {
+            flex: 0 0 auto;
+            width: 18px;
+            font-weight: 600;
+            color: #64748B;
+            font-size: 11px;
+            line-height: 1.5;
+        }
+
+        .fruit-swatch {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            flex: 0 0 auto;
+            margin-top: 4px;
+            border: 1px solid rgba(0,0,0,0.2);
+        }
+
+        .fruit-body {
+            flex: 1;
+            min-width: 0;
+            line-height: 1.35;
+        }
+
+        .fruit-tier {
+            display: block;
+            font-size: 10px;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: #64748B;
+            margin-top: 2px;
+        }
+
+        .readiness-pill {
+            display: inline-block;
+            padding: 3px 10px;
+            border-radius: 11px;
+            color: white;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .quoted-result {
+            background: #F8FAFC;
+            border-left: 3px solid #C1443C;
+            padding: 8px 10px;
+            margin-top: 4px;
+            font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+            font-size: 11px;
+            line-height: 1.45;
+            white-space: pre-wrap;
+            word-break: break-word;
+            overflow-x: auto;
+        }
+
         /* ---- details panel ---- */
         #details-panel {
             width: 380px;
-            background: white;
+            background: #FFFFFF;
+            border-left: 1px solid #E2E8F0;
             padding: 20px;
             overflow-y: auto;
-            box-shadow: -2px 0 10px rgba(0,0,0,0.1);
+            box-shadow: -2px 0 10px rgba(15,23,42,0.08);
             transition: transform 0.3s;
         }
 
@@ -372,9 +603,10 @@
         #breadcrumb {
             flex: 0 0 auto;
             padding: 8px 20px;
-            background: #ecf0f1;
+            background: #F8FAFC;
+            border-bottom: 1px solid #E2E8F0;
             font-size: 13px;
-            color: #7f8c8d;
+            color: #64748B;
             display: flex;
             align-items: center;
             gap: 8px;
@@ -383,34 +615,29 @@
         }
 
         #breadcrumb .breadcrumb-item {
-            color: #3498db;
+            color: #4F46E5;
             cursor: pointer;
             text-decoration: underline;
         }
 
         #breadcrumb .breadcrumb-item:hover {
-            color: #2980b9;
+            color: #4338CA;
         }
 
         #breadcrumb .breadcrumb-separator {
-            color: #95a5a6;
+            color: #94A3B8;
         }
 
-        /* ---- timeline ---- */
+        /* ---- timeline: one axis in the chip bar, not a bottom bar ---- */
         #timeline-bar {
-            position: fixed;
-            bottom: 0;
-            left: 0;
-            right: 0;
-            height: 58px;
-            background: #2c3e50;
-            color: #ecf0f1;
             display: flex;
             align-items: center;
-            gap: 14px;
-            padding: 0 20px;
-            z-index: 400;
-            box-shadow: 0 -2px 8px rgba(0,0,0,0.15);
+            gap: 10px;
+            flex: 1 1 320px;
+            min-width: 280px;
+            background: #FFFFFF;
+            color: #1E293B;
+            padding: 0;
         }
 
         #timeline-bar.disabled {
@@ -421,23 +648,27 @@
         #timeline {
             flex: 1;
             min-width: 120px;
-            accent-color: #27ae60;
+            accent-color: #059669;
             cursor: pointer;
         }
 
         #timeline-play {
-            background: #27ae60;
-            min-width: 74px;
+            background: #059669;
+            border-color: #047857;
+            min-width: 64px;
+            padding: 5px 12px;
+            font-size: 12px;
         }
 
         #timeline-play:hover {
-            background: #229954;
+            background: #047857;
         }
 
         #timeline-readout {
-            font-size: 13px;
-            min-width: 240px;
+            font-size: 12px;
+            min-width: 170px;
             line-height: 1.35;
+            color: #334155;
         }
 
         #timeline-date {
@@ -448,14 +679,14 @@
         #timeline-phase {
             display: block;
             font-size: 11px;
-            color: #bdc3c7;
+            color: #64748B;
         }
 
         #timeline-label {
             font-size: 11px;
             text-transform: uppercase;
             letter-spacing: 0.06em;
-            color: #95a5a6;
+            color: #64748B;
         }
 
         /* ---- overlays ---- */
@@ -480,7 +711,7 @@
 
         #toast {
             position: fixed;
-            bottom: 76px;
+            bottom: 24px;
             left: 50%;
             transform: translateX(-50%) translateY(12px);
             background: #2c3e50;
@@ -523,7 +754,7 @@
 
         #markdown-header {
             padding: 16px 20px;
-            background: #2c3e50;
+            background: #334155;
             color: white;
             display: flex;
             justify-content: space-between;
@@ -626,8 +857,8 @@
             text-align: left;
         }
         #markdown-content .md-anchor-hit {
-            background: #fff6d6;
-            box-shadow: -6px 0 0 #f1c40f;
+            background: #EEF2FF;
+            box-shadow: -6px 0 0 #4F46E5;
         }
 
         /* ---- chat panel ---- */
@@ -886,7 +1117,7 @@
         button:focus-visible,
         select:focus-visible,
         input:focus-visible {
-            outline: 3px solid #f1c40f;
+            outline: 3px solid #4F46E5;
             outline-offset: 2px;
         }
 
@@ -896,8 +1127,7 @@
            ===================================================================== */
         @media (max-width: 768px) {
             body {
-                /* matches the compacted #timeline-bar height below */
-                padding-bottom: 52px;
+                padding-bottom: 0;
             }
 
             /* ---- compact header: title + search + three disclosures ---- */
@@ -961,11 +1191,12 @@
                 gap: 4px;
                 padding: 8px 10px;
                 font-size: 13px;
-                background: #3d566e;
+                background: #334155;
+                border-color: #1E293B;
             }
 
             .mobile-toggle:hover {
-                background: #46617c;
+                background: #475569;
             }
 
             #filters-toggle { flex: 1 1 auto; }
@@ -979,9 +1210,9 @@
             }
 
             /* open state reads as an outline so it can coexist with the
-               "filters are narrowing the view" amber below */
+               "filters are narrowing the view" mark below */
             .mobile-toggle[aria-expanded="true"] {
-                box-shadow: inset 0 0 0 2px #ecf0f1;
+                box-shadow: inset 0 0 0 2px #FFFFFF;
             }
 
             .mobile-toggle.narrowed {
@@ -1005,10 +1236,10 @@
                 width: 232px;
                 max-width: calc(100vw - 24px);
                 padding: 10px;
-                background: #34495e;
-                border: 1px solid rgba(255,255,255,0.18);
+                background: #FFFFFF;
+                border: 1px solid #E2E8F0;
                 border-radius: 8px;
-                box-shadow: 0 8px 22px rgba(0,0,0,0.35);
+                box-shadow: 0 8px 22px rgba(15,23,42,0.18);
                 z-index: 80;
                 opacity: 0;
                 visibility: hidden;
@@ -1054,9 +1285,9 @@
                 overflow-y: auto;
                 -webkit-overflow-scrolling: touch;
                 padding: 12px;
-                background: #34495e;
-                border-bottom: 1px solid rgba(255,255,255,0.15);
-                box-shadow: 0 10px 24px rgba(0,0,0,0.35);
+                background: #FFFFFF;
+                border-bottom: 1px solid #E2E8F0;
+                box-shadow: 0 10px 24px rgba(15,23,42,0.18);
                 opacity: 0;
                 visibility: hidden;
                 transform: translateY(-8px);
@@ -1130,7 +1361,7 @@
                 position: fixed;
                 left: 0;
                 right: 0;
-                bottom: 52px;
+                bottom: 0;
                 width: auto;
                 max-height: 62vh;
                 display: flex;
@@ -1203,11 +1434,11 @@
                 min-height: 44px;
             }
 
-            /* ---- timeline: compacted, never removed ---- */
+            /* ---- timeline: one row inside the Filters disclosure ---- */
             #timeline-bar {
-                height: 52px;
+                flex: 1 1 auto;
+                min-width: 0;
                 gap: 8px;
-                padding: 0 10px;
             }
 
             #timeline-label {
@@ -1246,8 +1477,57 @@
             }
 
             #toast {
-                bottom: 66px;
+                bottom: 24px;
                 max-width: 86vw;
+            }
+
+            /* The ranked list rides inside the Legend disclosure on a phone;
+               its own panel has nowhere to go. */
+            #fruit-panel {
+                display: none !important;
+            }
+
+            /* The view switch floats on the canvas so it stays reachable
+               without opening Filters. */
+            .view-float {
+                display: none;
+                position: absolute;
+                z-index: 6;
+                bottom: 12px;
+                left: 50%;
+                transform: translateX(-50%);
+                gap: 6px;
+                background: #FFFFFF;
+                border: 1px solid #E2E8F0;
+                border-radius: 22px;
+                padding: 4px;
+                box-shadow: 0 2px 10px rgba(15,23,42,0.14);
+            }
+
+            .view-float.view-float-visible {
+                display: flex;
+            }
+
+            .view-float-chip {
+                min-height: 40px;
+                min-width: 64px;
+                border-radius: 18px;
+                border: 1px solid #CBD5E1;
+                background: #F8FAFC;
+                color: #475569;
+                font-size: 13px;
+                font-weight: 600;
+                padding: 8px 14px;
+            }
+
+            .view-float-chip.view-active {
+                background: #059669;
+                border-color: #047857;
+                color: #FFFFFF;
+            }
+
+            #legend.legend-index {
+                max-width: none;
             }
 
             /* ---- side panels: touch-sized controls ---- */
@@ -1289,13 +1569,23 @@
     <div id="header">
         <h1><span id="graph-title">Evidence Graph</span> <span id="live-badge" class="status-badge">LIVE</span></h1>
         <div id="controls">
-            <input type="text" id="search" placeholder="Search claims, descriptions, ids...">
+            <input type="text" id="search" autocomplete="off" spellcheck="false"
+                   aria-label="Search the index"
+                   placeholder="Search the index: a label, an id, or any word in a description">
+            <span id="search-status" aria-live="polite"></span>
+            <span class="control-label">View</span>
+            <select id="graph-select" onchange="selectGraph(this.value)" aria-label="Graph view">
+                <option value="evidence">Evidence</option>
+                <option value="threads">Threads</option>
+            </select>
             <div id="secondary-controls">
-                <span class="control-label">Colour by</span>
-                <select id="colour-mode" onchange="setColourMode(this.value)">
-                    <option value="status">Status</option>
-                    <option value="type">Type</option>
-                </select>
+                <span id="colour-mode-controls">
+                    <span class="control-label">Colour by</span>
+                    <select id="colour-mode" onchange="setColourMode(this.value)">
+                        <option value="status">Status</option>
+                        <option value="type">Type</option>
+                    </select>
+                </span>
                 <button id="btn-show-all" onclick="filterNodes('all')">Show All</button>
                 <button id="btn-reset" onclick="resetView()">Reset View</button>
                 <button id="btn-reload" onclick="reloadData()">Refresh Data</button>
@@ -1318,11 +1608,50 @@
 
     <div id="chip-bar">
         <div id="filters-panel">
+            <div class="chip-group" id="view-switch">
+                <span class="chip-group-label">Layout</span>
+                <button type="button" class="chip view-chip" id="view-network"
+                        aria-pressed="false" title="Force-directed: physics on, nothing pinned"
+                        onclick="setViewMode('network')">Network</button>
+                <button type="button" class="chip view-chip view-active" id="view-index"
+                        aria-pressed="true" title="Ordered grid: type across, date down"
+                        onclick="setViewMode('index')">Index</button>
+                <button type="button" class="chip view-chip" id="btn-explore"
+                        aria-pressed="false" title="Release the index into physics, or restore it"
+                        onclick="toggleExplore()">Explore</button>
+            </div>
+            <div class="chip-group" id="entry-points">
+                <span class="chip-group-label">Index</span>
+                <button type="button" class="chip entry-chip entry-active" id="entry-claims"
+                        onclick="applyEntryPoint('claims')">by claim</button>
+                <button type="button" class="chip entry-chip" id="entry-questions"
+                        onclick="applyEntryPoint('questions')">by question</button>
+                <button type="button" class="chip entry-chip" id="entry-open"
+                        onclick="applyEntryPoint('open')">what's open</button>
+                <button type="button" class="chip entry-chip" id="entry-changed"
+                        onclick="applyEntryPoint('changed')">what changed</button>
+                <button type="button" class="chip entry-chip" id="entry-blocked"
+                        onclick="applyEntryPoint('blocked')">what's blocked</button>
+                <button type="button" class="chip entry-chip" id="entry-everything"
+                        onclick="applyEntryPoint('everything')">everything</button>
+            </div>
             <div class="chip-group" id="status-chips">
                 <span class="chip-group-label">Status</span>
             </div>
             <div class="chip-group" id="type-chips">
                 <span class="chip-group-label">Type</span>
+            </div>
+            <div class="chip-group mode-hidden" id="readiness-chips">
+                <span class="chip-group-label">Readiness</span>
+            </div>
+            <div id="timeline-bar">
+                <span id="timeline-label">Timeline</span>
+                <button id="timeline-play" onclick="toggleTimelinePlay()">Play</button>
+                <input type="range" id="timeline" min="0" max="0" step="1" value="0" oninput="onTimelineInput(this.value)">
+                <div id="timeline-readout">
+                    <span id="timeline-date">--</span>
+                    <span id="timeline-phase">no dated entities</span>
+                </div>
             </div>
         </div>
     </div>
@@ -1333,23 +1662,23 @@
 
     <div id="container">
         <div id="graph">
+            <div id="axis-overlay" aria-hidden="true"></div>
             <div id="legend"></div>
+            <div id="fruit-panel" class="mode-hidden" aria-label="Low-hanging fruit"></div>
+            <div class="view-float mode-hidden" id="view-float">
+                <button type="button" class="view-float-chip" id="view-float-network"
+                        aria-pressed="false" title="Force-directed: physics on, nothing pinned"
+                        onclick="setViewMode('network')">Network</button>
+                <button type="button" class="view-float-chip view-active" id="view-float-index"
+                        aria-pressed="true" title="Ordered grid: type across, date down"
+                        onclick="setViewMode('index')">Index</button>
+            </div>
         </div>
         <div id="details-panel" class="hidden">
             <button type="button" id="details-close" aria-label="Close details"
                     title="Close details" onclick="closeDetailsPanel()">&times;</button>
             <h2 id="detail-title">Select a node</h2>
             <div id="detail-content"></div>
-        </div>
-    </div>
-
-    <div id="timeline-bar">
-        <span id="timeline-label">Timeline</span>
-        <button id="timeline-play" onclick="toggleTimelinePlay()">Play</button>
-        <input type="range" id="timeline" min="0" max="0" step="1" value="0" oninput="onTimelineInput(this.value)">
-        <div id="timeline-readout">
-            <span id="timeline-date">--</span>
-            <span id="timeline-phase">no dated entities</span>
         </div>
     </div>
 
@@ -1432,12 +1761,14 @@
             "hypothesis": "#6B4C8A",
             "finding": "#2E7D5B",
             "concept": "#5B7DB1",
+            "question": "#A8477A",
             "run": "#B9812F",
             "model": "#1F7A8C",
             "null-model": "#8A8F94",
             "doc": "#7F8C8D",
             "artefact": "#C77F3F",
             "prior-work": "#9B7BB8",
+            "blocker": "#6B4C8A",
             "default": "#7f8c8d"
         };
 
@@ -1446,6 +1777,7 @@
             "hypothesis": "diamond",
             "finding": "dot",
             "concept": "hexagon",
+            "question": "circle",
             "run": "square",
             "model": "triangle",
             "null-model": "triangleDown",
@@ -1480,6 +1812,8 @@
             "builds-on":      { color: "#B0B7BC", dashes: false,  arrows: "to", width: 1 },
             "cites":          { color: "#B0B7BC", dashes: false,  arrows: "to", width: 1 },
             "relates-to":     { color: "#B0B7BC", dashes: false,  arrows: "to", width: 1 },
+            "blocks":         { color: "#A8477A", dashes: [6, 3], arrows: "to", width: 2 },
+            "blocked-by":     { color: "#A8477A", dashes: [6, 3], arrows: "to", width: 2 },
             "default":        { color: "#B0B7BC", dashes: false,  arrows: "to", width: 2 }
         };
 
@@ -1496,13 +1830,154 @@
         // knows about - it is never used to decide whether a status is allowed.
         // Statuses found in the data but absent here are appended, not discarded.
         const STATUS_ORDER = ['supported', 'refuted', 'not-supported', 'qualified', 'retired', 'corrected', 'open', 'untested'];
-        const TYPE_ORDER = ['hypothesis', 'finding', 'concept', 'run', 'model', 'null-model', 'doc', 'artefact', 'prior-work'];
+        const TYPE_ORDER = ['hypothesis', 'finding', 'concept', 'question', 'run', 'model', 'null-model', 'doc', 'artefact', 'prior-work', 'blocker'];
 
         const EPISTEMIC_TYPES = ['supports', 'refutes', 'qualifies', 'corrects', 'retires', 'supersedes', 'tests'];
         const STRUCTURAL_TYPES = ['produced-by', 'run-on', 'evidenced-by', 'documented-in'];
-        const ASSOCIATIVE_TYPES = ['analogous-to', 'breaks-down-at', 'builds-on', 'cites', 'relates-to'];
+        const ASSOCIATIVE_TYPES = ['analogous-to', 'breaks-down-at', 'builds-on', 'cites', 'relates-to', 'blocks', 'blocked-by'];
         // Edge types the evidence-chain walker will follow.
         const CHAIN_TYPES = EPISTEMIC_TYPES.concat(STRUCTURAL_TYPES);
+
+        // =====================================================================
+        // Ordered arrival (the index grid).
+        //
+        // The graph opens as an index, not as a physics cloud. One lane per
+        // entity type across, assertion date down, nodes sorted by id inside
+        // one (type, date) cell. Positions are a pure function of the data
+        // plus the viewport class (wide or narrow), pinned with fixed, so
+        // two loads put every node on the same integer coordinates and
+        // nothing moves while the reader is reading. Explore releases the
+        // pins; Back to the index recomputes the same integers.
+        //
+        // The grid pitch is a multiple of the label size, not a round number:
+        // fit-to-extent divides by the pitch, so a pitch chosen without
+        // regard to the text renders the index at an unreadable size. Change
+        // the label constants and let the pitch follow.
+        // =====================================================================
+        const ORDERED_LANES = [
+            'hypothesis', 'finding', 'question', 'concept',
+            'run', 'model', 'null-model',
+            'doc', 'artefact', 'prior-work', 'blocker'
+        ];
+        const ORDERED_CLAIM_TYPES = ['hypothesis', 'finding', 'question', 'concept'];
+        const ORDERED_TARGET_LABEL_PX = 11;
+        const ORDERED_FONT = 14;
+        const ORDERED_FONT_SMALL = 12;
+        const ORDERED_LABEL_EMS = 6.5;
+        const ORDERED_LABEL_LINES = 2;
+        const ORDERED_LABEL_CHARS = 20;
+        const ORDERED_NODE_EMS = 0.6;
+        const ORDERED_LABEL_WIDTH = Math.round(ORDERED_FONT * ORDERED_LABEL_EMS);
+        const ORDERED_LABEL_HEIGHT = Math.round(ORDERED_FONT * 1.25 * ORDERED_LABEL_LINES);
+        const ORDERED_NODE_MAX = Math.round(ORDERED_FONT * ORDERED_NODE_EMS);
+        const ORDERED_NODE_MIN = Math.round(ORDERED_FONT * 0.36);
+        const ORDERED_NODE_REF = 24;
+        const ORDERED_COL = ORDERED_LABEL_WIDTH + Math.round(ORDERED_FONT * 0.6);
+        const ORDERED_ROW = ORDERED_LABEL_HEIGHT + 2 * ORDERED_NODE_MAX + Math.round(ORDERED_FONT * 0.35);
+        const ORDERED_LANE_GAP = Math.round(ORDERED_COL / 3);
+        const ORDERED_DATE_GAP = Math.round(ORDERED_ROW / 3);
+        const ORDERED_MAX_LANE_COLS = 8;
+        const ORDERED_CELL_ROWS = 3;
+        // Shapes that draw their label inside and grow to fit it.
+        const LABEL_INSIDE_SHAPES = ['box', 'circle', 'database', 'ellipse', 'text'];
+        const ORDERED_INSIDE_LABEL_CHARS = 10;
+        const ORDERED_INSIDE_LABEL_WIDTH = Math.round(ORDERED_FONT * 3.2);
+        const NETWORK_INSIDE_LABEL_WIDTH = 130;
+        // Narrow screens get a transposed grid (type down, date across) with
+        // no captions: a phone canvas cannot hold a fully labelled index at
+        // a readable size, so text arrives through search and tapping. The
+        // switch is the viewport class, never a continuous measurement.
+        const ORDERED_NARROW_NODE_MAX = Math.round(ORDERED_FONT * 1.1);
+        const ORDERED_NARROW_BAND_PITCH = Math.round(ORDERED_NARROW_NODE_MAX * 2.9);
+        const ORDERED_NARROW_LANE_PITCH = Math.round(ORDERED_NARROW_NODE_MAX * 4.0);
+        const ORDERED_NARROW_LANE_GAP = Math.round(ORDERED_NARROW_LANE_PITCH * 0.40);
+        const ORDERED_NARROW_DATE_GAP = Math.round(ORDERED_NARROW_BAND_PITCH * 0.40);
+        const ORDERED_NARROW_INSIDE_WIDTH = 2 * ORDERED_NARROW_NODE_MAX - 10;
+        const ORDERED_NARROW_BLANK_LABEL = ' ';
+        const NARROW_EDGE_SCALE = ORDERED_NARROW_NODE_MAX / ORDERED_NODE_REF;
+        // Budget for arrowhead ink against node ink on narrow screens, in
+        // vis arrow geometry terms: 0.27*length^2 <= budget*pi*r^2. Read by
+        // reportNarrowArrowWeight() so the next person to touch
+        // NARROW_EDGE_SCALE can see the ratio without building a harness.
+        const NARROW_ARROW_INK_BUDGET = 0.25;
+        const ORDERED_EDGE_QUIET_OPACITY = 0.07;
+        const VIEW_NETWORK = 'network';
+        const VIEW_INDEX = 'index';
+        // The evidence template arrives on the ordered index. The network
+        // view is one click away through the same switch, and the choice is
+        // remembered for the rest of the page session only: a fresh load
+        // always opens on the index, which is what makes the arrival
+        // coordinates a pure function of the data.
+        const DEFAULT_VIEW = VIEW_INDEX;
+
+        // =====================================================================
+        // Threads view: readiness vocabulary.
+        //
+        // The evidence view colours by whether a claim stands. The Threads
+        // view colours the same nodes by whether work on them can move and
+        // what it would cost. The classes come from _data/threads.json; the
+        // viewer classifies nothing on its own. Neutral covers everything
+        // the file does not mention: de-emphasised, never hidden.
+        // =====================================================================
+        const READINESS_ORDER = [
+            'answered-unrecorded', 'unblocked', 'answerable-from-disk',
+            'needs-compute', 'blocked', 'frontier', 'undeveloped', 'neutral'
+        ];
+        const READINESS = {
+            'answered-unrecorded': {
+                label: 'answered, unrecorded',
+                colour: '#C1443C',
+                note: 'the evidence is already on disk; the record has not caught up'
+            },
+            'unblocked': {
+                label: 'unblocked',
+                colour: '#2E7D5B',
+                note: 'was blocked; the blocker no longer holds on disk'
+            },
+            'answerable-from-disk': {
+                label: 'answerable from disk',
+                colour: '#1F7A8C',
+                note: 'inputs are committed; the answer has not been extracted yet'
+            },
+            'needs-compute': {
+                label: 'needs compute',
+                colour: '#B9812F',
+                note: 'open, and answering it takes a fresh run'
+            },
+            'blocked': {
+                label: 'blocked',
+                colour: '#6B4C8A',
+                note: 'a named blocker still holds, or cannot be settled from the tree'
+            },
+            'frontier': {
+                label: 'frontier',
+                colour: '#5B7DB1',
+                note: 'nothing downstream: no incoming corrects, supersedes, qualifies or builds-on'
+            },
+            'undeveloped': {
+                label: 'undeveloped',
+                colour: '#8A6B4C',
+                note: 'introduced and dropped: low degree, or no epistemic edge at all'
+            },
+            'neutral': {
+                label: 'not an open thread',
+                colour: '#C7CCD1',
+                note: 'the file says nothing about this node; de-emphasised, still clickable'
+            }
+        };
+        // Verdict values used in threads.json open_threads entries, mapped
+        // onto the readiness classes. cannot-determine is absent on purpose:
+        // it resolves to blocked or unblocked from the named blockers.
+        const VERDICT_READINESS = {
+            'answered-on-disk': 'answered-unrecorded',
+            'newly-unblocked': 'unblocked',
+            'answerable-from-disk': 'answerable-from-disk',
+            'needs-compute': 'needs-compute',
+            'still-blocked': 'blocked'
+        };
+        const GATE_EDGE_STYLE = { color: '#6B4C8A', dashes: [9, 5], arrows: 'to', width: 4 };
+        const GATE_EDGE_TYPES = ['blocks', 'blocked-by'];
+        const CHANGED_EDGE_TYPES = ['corrects', 'retires', 'supersedes'];
 
         const RETIRED_COLOR = '#8A8F94';
         const RETIRED_OPACITY = 0.35;
@@ -1545,6 +2020,53 @@
         // reliably switch layout families via setOptions, so a change here
         // forces a clean rebuild rather than a setData().
         let networkLayoutSignature = null;
+
+        // Which reading is on screen: evidence (colour by status) or threads
+        // (colour by readiness, same nodes). The ordered index exists in
+        // both; exploreMode says whether physics or the grid is showing.
+        let renderMode = 'evidence';
+        let orderedLayoutActive = false;
+        let orderedLayout = null;
+        let exploreMode = false;
+        let edgeFocusNodeId = null;
+        let edgeEmphasisSignature = null;
+        let edgeWeightSignature = null;
+
+        // threads.json read for the entry points. Separate from the Threads
+        // view state below so the front matter cannot be mistaken for a
+        // Threads overlay that failed to clear.
+        let indexOverlay = null;
+        let indexOverlayTried = false;
+        let entryPointIds = {};
+        let activeEntryPoint = 'claims';
+
+        let threadsReport = null;
+        let threadsInfo = {};
+        let threadsBlockers = [];
+        let threadsHubs = [];
+        let threadsFruit = [];
+        let activeReadiness = {};
+
+        // Which reading the graph selector has chosen: the evidence graph
+        // itself, or the same nodes recoloured by readiness. Both read
+        // _data/entities.json; Threads adds the optional threads.json
+        // overlay on top.
+        let currentGraphKey = 'evidence';
+
+        // The reader's standing view preference for this page session,
+        // which is not always what is on screen: it is consulted once per
+        // load, when loadAndInitialize() decides whether the ordered grid
+        // arrives pinned or released. Deliberately not persisted across
+        // page loads, so every fresh arrival is the ordered index.
+        let preferredView = DEFAULT_VIEW;
+
+        function readStoredView() {
+            return preferredView;
+        }
+
+        function storeView(view) {
+            preferredView = (view === VIEW_NETWORK) ? VIEW_NETWORK : VIEW_INDEX;
+        }
 
         // ---- small helpers -------------------------------------------------
         function esc(value) {
@@ -1772,13 +2294,25 @@
         // The Filters button carries its own status line: with the panel shut a
         // user must still be able to see that the view is being narrowed, or
         // missing nodes look like missing data.
-        function updateFilterSummary() {
-            const statuses = Object.keys(activeStatuses || {});
-            const types = Object.keys(activeTypes || {});
-            const total = statuses.length + types.length;
+        function activeFilterCounts() {
+            const groups = (renderMode === 'threads')
+                ? [activeReadiness, activeTypes]
+                : [activeStatuses, activeTypes];
+            let total = 0;
             let on = 0;
-            statuses.forEach(function (s) { if (activeStatuses[s] !== false) on++; });
-            types.forEach(function (t) { if (activeTypes[t] !== false) on++; });
+            groups.forEach(function (group) {
+                Object.keys(group || {}).forEach(function (key) {
+                    total += 1;
+                    if (group[key] !== false) on += 1;
+                });
+            });
+            return { on: on, total: total };
+        }
+
+        function updateFilterSummary() {
+            const counted = activeFilterCounts();
+            const total = counted.total;
+            const on = counted.on;
             const narrowed = total > 0 && on < total;
 
             const count = document.getElementById('filters-count');
@@ -1946,6 +2480,1619 @@
             return edges;
         }
 
+        // =====================================================================
+        // Threads view.
+        //
+        // Same nodes as the evidence graph, recoloured by readiness from
+        // _data/threads.json. The viewer renders what the file says,
+        // including its own wording as the justification. A blocker that
+        // gates several claims becomes a hub; blockers with no node of
+        // their own are synthesised so the fan-out is visible. A ranked
+        // list carries the cheapest work first. No layoutOverride: Threads
+        // uses the same ordered arrival as evidence, so there is nothing
+        // to leak when switching back.
+        // =====================================================================
+        function asArray(value) {
+            return Array.isArray(value) ? value : [];
+        }
+
+        function refIdOf(entry) {
+            if (typeof entry === 'string') return entry;
+            if (!entry || typeof entry !== 'object') return null;
+            const keys = ['claim', 'claim_id', 'node', 'node_id', 'id'];
+            for (let i = 0; i < keys.length; i++) {
+                const value = entry[keys[i]];
+                if (typeof value === 'string' && value) return value;
+            }
+            return null;
+        }
+
+        function truncate(text, max) {
+            const s = String(text || '');
+            return s.length > max ? s.slice(0, max - 1) + '…' : s;
+        }
+
+        function readinessColour(key) {
+            return (READINESS[key] || READINESS.neutral).colour;
+        }
+
+        function readinessLabel(key) {
+            return (READINESS[key] || READINESS.neutral).label;
+        }
+
+        function readinessOf(node) {
+            if (!node) return 'neutral';
+            const info = threadsInfo[node.id];
+            return (info && info.readiness) || 'neutral';
+        }
+
+        function readinessCounts() {
+            const counts = {};
+            READINESS_ORDER.forEach(function (key) { counts[key] = 0; });
+            allNodes.forEach(function (node) {
+                const key = readinessOf(node);
+                counts[key] = (counts[key] || 0) + 1;
+            });
+            return counts;
+        }
+
+        // A missing overlay is a degraded Threads view, never a broken
+        // viewer: warn once, colour everything neutral, say so in the
+        // legend. Never console.error for an absent optional file.
+        async function loadThreadsReport() {
+            try {
+                const response = await fetch('_data/threads.json');
+                if (!response.ok) throw new Error(response.status + ' ' + response.statusText);
+                const payload = await response.json();
+                if (!payload || typeof payload !== 'object') throw new Error('not a JSON object');
+                return payload;
+            } catch (error) {
+                console.warn('Threads overlay unavailable (_data/threads.json): ' + error.message +
+                    '. Rendering the evidence nodes with no readiness.');
+                return null;
+            }
+        }
+
+        function blockerNodeId(blocker, known) {
+            const key = String((blocker && (blocker.key || blocker.id)) || '');
+            if (known[key]) return key;
+            const stripped = key.replace(/^node-/, '');
+            if (known[stripped]) return stripped;
+            return 'threads-blocker-' + key;
+        }
+
+        // true means the blocker still holds, false means it is resolved
+        // on disk, null means the file does not settle it.
+        function blockerHolds(blocker) {
+            const resolved = (blocker || {}).resolution || {};
+            if (resolved.holds === true || resolved.holds === false) return resolved.holds;
+            if (blocker && (blocker.still_holds === true || blocker.still_holds === false)) {
+                return blocker.still_holds;
+            }
+            if (blocker && (blocker.holds === true || blocker.holds === false)) {
+                return blocker.holds;
+            }
+            return null;
+        }
+
+        function blockerStateWord(blocker) {
+            const holds = blockerHolds(blocker);
+            if (holds === false) return 'resolved on disk';
+            if (holds === true) return 'still holds';
+            return 'cannot be settled from the tree';
+        }
+
+        function clearThreadsState() {
+            threadsReport = null;
+            threadsInfo = {};
+            threadsBlockers = [];
+            threadsHubs = [];
+            threadsFruit = [];
+        }
+
+        function buildThreadsModel(report, known) {
+            threadsInfo = {};
+            threadsBlockers = [];
+            threadsHubs = [];
+            threadsFruit = [];
+            if (!report) return;
+
+            function slot(id) {
+                if (!threadsInfo[id]) {
+                    threadsInfo[id] = { id: id, readiness: null, blockers: [], gates: null };
+                }
+                return threadsInfo[id];
+            }
+            function blockerGates(raw) {
+                let gates = raw.gates;
+                if (gates === undefined || gates === null) gates = raw.claims || raw.gated || [];
+                return asArray(gates);
+            }
+
+            // Blockers first: every later section can point at one.
+            asArray(report.blockers).forEach(function (raw) {
+                if (!raw || !(raw.key || raw.id)) return;
+                const rec = Object.assign({}, raw);
+                rec.key = raw.key || raw.id;
+                rec.gates = blockerGates(raw);
+                rec.nodeId = blockerNodeId(raw, known);
+                rec.synthetic = !known[rec.nodeId];
+                rec.holds = blockerHolds(raw);
+                threadsBlockers.push(rec);
+                if (rec.synthetic) threadsHubs.push(rec);
+                slot(rec.nodeId).gates = rec;
+                rec.gates.forEach(function (gate) {
+                    const claimId = refIdOf(gate);
+                    if (claimId) slot(claimId).blockers.push(rec);
+                });
+            });
+
+            // The verdict per open thread is the primary signal. A direct
+            // readiness value on the entry wins over the verdict mapping.
+            asArray(report.open_threads).forEach(function (thread) {
+                const claimId = refIdOf(thread);
+                if (!claimId) return;
+                const s = slot(claimId);
+                s.openThread = (thread && typeof thread === 'object') ? thread : { claim: claimId };
+                let key = null;
+                if (thread && typeof thread === 'object') {
+                    if (READINESS[thread.readiness]) key = thread.readiness;
+                    else if (READINESS[thread.verdict]) key = thread.verdict;
+                    else key = VERDICT_READINESS[thread.verdict] || null;
+                }
+                const allClear = s.blockers.length > 0 && s.blockers.every(function (b) {
+                    return b.holds === false;
+                });
+                if (!key && s.blockers.length) key = allClear ? 'unblocked' : 'blocked';
+                if (key === 'blocked' && allClear) key = 'unblocked';
+                if (key) s.readiness = key;
+            });
+
+            // Answered but unrecorded outranks everything else, but only
+            // when the file actually quotes a result.
+            asArray(report.answered_but_unrecorded).forEach(function (entry) {
+                const claimId = refIdOf(entry);
+                if (!claimId) return;
+                const s = slot(claimId);
+                s.answered = (entry && typeof entry === 'object') ? entry : { claim: claimId };
+                const quoted = s.answered.quoted_result;
+                const proven = (Array.isArray(quoted) && quoted.length > 0) ||
+                    (typeof quoted === 'string' && quoted.length > 0) ||
+                    /^answered-on-disk/.test(String(s.answered.assessment || ''));
+                if (proven) s.readiness = 'answered-unrecorded';
+            });
+
+            asArray(report.frontier).forEach(function (entry) {
+                const claimId = refIdOf(entry);
+                if (!claimId) return;
+                const s = slot(claimId);
+                s.frontier = (entry && typeof entry === 'object') ? entry : { claim: claimId };
+                if (!s.readiness) s.readiness = 'frontier';
+            });
+
+            const undeveloped = report.undeveloped || {};
+            const undevLists = Array.isArray(undeveloped)
+                ? [{ key: 'thin', items: undeveloped }]
+                : [{ key: 'thin', items: undeveloped.thin_concepts },
+                   { key: 'silent', items: undeveloped.silent_claims },
+                   { key: 'thin', items: undeveloped.claims }];
+            undevLists.forEach(function (group) {
+                asArray(group.items).forEach(function (entry) {
+                    const claimId = refIdOf(entry);
+                    if (!claimId) return;
+                    const s = slot(claimId);
+                    s[group.key] = (entry && typeof entry === 'object') ? entry : { claim: claimId };
+                    if (!s.readiness) s.readiness = 'undeveloped';
+                });
+            });
+
+            // A blocker node is coloured by the gate itself.
+            threadsBlockers.forEach(function (b) {
+                const s = slot(b.nodeId);
+                if (b.holds === false) {
+                    if (!s.readiness || s.readiness === 'blocked') s.readiness = 'unblocked';
+                } else if (!s.readiness) {
+                    s.readiness = 'blocked';
+                }
+            });
+
+            asArray(report.execution_ledger).forEach(function (entry) {
+                if (!entry) return;
+                const runId = entry.run || entry.run_id || entry.id;
+                if (runId) slot(runId).ledger = entry;
+            });
+
+            asArray(report.low_hanging_fruit).forEach(function (entry) {
+                const claimId = refIdOf(entry);
+                if (!claimId) return;
+                const rec = (entry && typeof entry === 'object')
+                    ? Object.assign({}, entry, { claim: claimId })
+                    : { claim: claimId };
+                slot(claimId).fruit = rec;
+                threadsFruit.push(rec);
+            });
+            threadsFruit.sort(function (a, b) {
+                return (Number(a.rank) || 0) - (Number(b.rank) || 0);
+            });
+
+            // Extra thread lists use the same claim references.
+            asArray(report.threads).forEach(function (thread) {
+                const claimId = refIdOf(thread);
+                if (!claimId || slot(claimId).openThread) return;
+                slot(claimId).openThread = (thread && typeof thread === 'object') ? thread : { claim: claimId };
+            });
+
+            // Direct maps fill any remaining gaps.
+            const directMaps = [report.readiness, report.nodes];
+            directMaps.forEach(function (map) {
+                if (!map || typeof map !== 'object' || Array.isArray(map)) return;
+                Object.keys(map).forEach(function (nodeId) {
+                    const value = map[nodeId];
+                    let key = null;
+                    if (typeof value === 'string') {
+                        key = READINESS[value] ? value : (VERDICT_READINESS[value] || null);
+                    } else if (value && typeof value === 'object') {
+                        const inner = value.readiness || value.verdict;
+                        key = READINESS[inner] ? inner : (VERDICT_READINESS[inner] || null);
+                    }
+                    if (key && !slot(nodeId).readiness) slot(nodeId).readiness = key;
+                });
+            });
+        }
+
+        // Gate entries arrive in more than one shape: a bare claim id, or an
+        // object carrying the id under claim/claim_id/node/node_id/id plus
+        // optional quotes. refIdOf() normalises the id; these two helpers do
+        // the same for the rest of a gate record.
+        function gateClaimId(gate) {
+            return refIdOf(gate);
+        }
+
+        function gateQuotes(gate) {
+            return (gate && typeof gate === 'object') ? asArray(gate.quotes) : [];
+        }
+
+        function gateCountOf(blocker) {
+            const declared = Number(blocker && blocker.gate_count);
+            return isFinite(declared) && declared > 0
+                ? declared
+                : asArray(blocker && blocker.gates).length;
+        }
+
+        // Synthesised blocker hubs: a blocker with no node of its own in the
+        // evidence graph still needs a visible anchor, sized by how many
+        // claims it gates, so a shared blocker reads as a hub.
+        function createThreadsHubNodes() {
+            return threadsHubs.map(function (b) {
+                const gateCount = gateCountOf(b);
+                const evidence = asArray((b.resolution || {}).resolution_evidence)
+                    .map(function (e) { return e && e.text; })
+                    .filter(Boolean)
+                    .join(' ');
+                return {
+                    id: b.nodeId,
+                    label: b.label || b.key,
+                    nodeType: 'blocker',
+                    entityType: 'blocker',
+                    status: null,
+                    asserted: null,
+                    retired: null,
+                    size: clamp(16 + 4 * gateCount, 18, 40),
+                    // `database` is the one vis shape no entity type already
+                    // uses, so a synthesised blocker can never be mistaken
+                    // for a real node.
+                    shape: 'database',
+                    data: {
+                        label: b.label || b.key,
+                        description: 'Blocker (' + (b.kind || 'unknown kind') + ') gating ' +
+                            gateCount + ' claim' + (gateCount === 1 ? '' : 's') + ' — ' +
+                            blockerStateWord(b) + (evidence ? '. ' + evidence : '.'),
+                        blocker: b
+                    }
+                };
+            });
+        }
+
+        function gateEdgeColour() {
+            return {
+                color: GATE_EDGE_STYLE.color,
+                highlight: shade(GATE_EDGE_STYLE.color, -0.2),
+                hover: shade(GATE_EDGE_STYLE.color, -0.2),
+                opacity: 1
+            };
+        }
+
+        // Edges from a synthesised blocker hub to each claim it gates.
+        function createThreadsHubEdges() {
+            const edges = [];
+            let counter = 0;
+            threadsHubs.forEach(function (b) {
+                if (!nodeIndex[b.nodeId]) return;
+                asArray(b.gates).forEach(function (gate) {
+                    const claimId = gateClaimId(gate);
+                    if (!claimId || !nodeIndex[claimId]) return;
+                    const quote = gateQuotes(gate)[0] || '';
+                    edges.push({
+                        id: 'tb' + (counter++),
+                        from: b.nodeId,
+                        to: claimId,
+                        relType: 'blocks',
+                        relKind: 'other',
+                        asserted: null,
+                        label: 'blocks',
+                        title: 'blocks — ' + (b.label || b.key) +
+                            (quote ? ' — ' + truncate(quote, 220) : ''),
+                        arrows: 'to',
+                        dashes: GATE_EDGE_STYLE.dashes,
+                        width: GATE_EDGE_STYLE.width,
+                        baseColour: GATE_EDGE_STYLE.color,
+                        color: gateEdgeColour(),
+                        font: {
+                            size: 10, face: 'italic arial',
+                            color: shade(GATE_EDGE_STYLE.color, -0.2),
+                            strokeWidth: 4, strokeColor: '#ffffff'
+                        },
+                        smooth: { type: 'curvedCW', roundness: 0.16 },
+                        data: {
+                            from: b.nodeId, to: claimId, type: 'blocks',
+                            description: quote ||
+                                ('gates ' + ((gate && gate.label) || claimId))
+                        }
+                    });
+                });
+            });
+            return edges;
+        }
+
+        // The blocks / blocked-by edges the graph already carries get the
+        // same loud treatment as the synthesised ones, in Threads mode
+        // only. The evidence render never calls this, so its edges keep
+        // the styling createEdges() gave them.
+        function styleThreadsGateEdges(edges) {
+            edges.forEach(function (edge) {
+                if (GATE_EDGE_TYPES.indexOf(edge.relType) === -1) return;
+                edge.dashes = GATE_EDGE_STYLE.dashes;
+                edge.width = GATE_EDGE_STYLE.width;
+                edge.baseColour = GATE_EDGE_STYLE.color;
+                edge.color = gateEdgeColour();
+                edge.label = edge.relType;
+                edge.font = {
+                    size: 10, face: 'italic arial',
+                    color: shade(GATE_EDGE_STYLE.color, -0.2),
+                    strokeWidth: 4, strokeColor: '#ffffff'
+                };
+            });
+        }
+
+        // ---- threads chips ------------------------------------------------
+        function buildReadinessChips() {
+            const bar = document.getElementById('readiness-chips');
+            if (!bar) return;
+            const counts = readinessCounts();
+            activeReadiness = {};
+            let html = '<span class="chip-group-label">Readiness</span>';
+            READINESS_ORDER.forEach(function (key) {
+                activeReadiness[key] = true;
+                html += '<button class="chip active" id="chip-readiness-' + esc(key) + '"' +
+                    ' data-readiness="' + esc(key) + '"' +
+                    ' onclick="toggleReadinessChip(\'' + jsAttr(key) + '\')">' +
+                    '<span class="swatch" style="background:' + esc(readinessColour(key)) + '"></span>' +
+                    esc(readinessLabel(key)) + ' (' + (counts[key] || 0) + ')</button>';
+            });
+            html += '<button class="chip active" id="chip-readiness-all" onclick="setAllReadinessChips(true)">all</button>';
+            html += '<button class="chip" id="chip-readiness-none" onclick="setAllReadinessChips(false)">none</button>';
+            bar.innerHTML = html;
+            updateFilterSummary();
+        }
+
+        function syncReadinessChipClasses() {
+            Object.keys(activeReadiness).forEach(function (key) {
+                const el = document.getElementById('chip-readiness-' + key);
+                if (el) el.classList.toggle('active', activeReadiness[key] !== false);
+            });
+            updateFilterSummary();
+        }
+
+        function toggleReadinessChip(key) {
+            activeReadiness[key] = activeReadiness[key] === false;
+            releaseEntryPoint();
+            focusedNodeIds = null;
+            syncReadinessChipClasses();
+            applyVisualState();
+        }
+
+        function setAllReadinessChips(on) {
+            Object.keys(activeReadiness).forEach(function (k) { activeReadiness[k] = !!on; });
+            focusedNodeIds = null;
+            syncReadinessChipClasses();
+            applyVisualState();
+        }
+
+        // ---- threads legend and ranked list --------------------------------
+        function renderThreadsLegend(legend) {
+            const counts = readinessCounts();
+            let html = '<h4>Colour = readiness</h4>';
+            if (!threadsReport) {
+                html += '<div class="legend-note">No <code>_data/threads.json</code>: every node is ' +
+                    'neutral. Generate the file with your project report builder, then reload.</div>';
+            }
+            READINESS_ORDER.forEach(function (key) {
+                html += '<div class="legend-row"><span class="legend-swatch" style="background:' +
+                    esc(readinessColour(key)) + '"></span><span>' + esc(readinessLabel(key)) +
+                    ' (' + (counts[key] || 0) + ')</span></div>';
+                html += '<div class="legend-note" style="margin-top:0">' + esc(READINESS[key].note) + '</div>';
+            });
+
+            html += '<div class="legend-section"><h4>Blocking</h4>' +
+                '<div class="legend-row"><span class="legend-line" style="border-top-color:' +
+                esc(GATE_EDGE_STYLE.color) + '; border-top-style:dashed; border-top-width:4px"></span>' +
+                '<span>blocks / blocked-by</span></div>' +
+                '<div class="legend-row"><span>database</span><span style="color:#7f8c8d">' +
+                'blocker with no node of its own (an external task, a missing input, ' +
+                'an artefact named only in prose)</span></div>' +
+                '<div class="legend-note">A blocker node grows with the number of claims it gates, ' +
+                'so a shared blocker reads as a hub before anything is clicked.</div>';
+            const shared = threadsBlockers.filter(function (b) {
+                return gateCountOf(b) > 1;
+            });
+            shared.forEach(function (b) {
+                html += '<div class="legend-note">' + esc(b.label || b.key) + ' gates ' +
+                    esc(gateCountOf(b)) + ': ' +
+                    esc(asArray(b.gates).map(function (g) { return gateClaimId(g); })
+                        .filter(Boolean).join(', ')) + '</div>';
+            });
+            html += '</div>';
+
+            const meta = (threadsReport || {}).metadata || {};
+            const counted = (threadsReport || {}).counts || {};
+            html += '<div class="legend-section"><h4>Source</h4>' +
+                '<div class="legend-note">Nodes and edges: <code>_data/entities.json</code>. ' +
+                'Readiness: <code>_data/threads.json</code>' +
+                (meta.generator ? ' (' + esc(meta.generator) + ')' : '') + '.</div>';
+            if (counted.open_threads !== undefined) {
+                html += '<div class="legend-note">' + esc(counted.open_threads) + ' open threads, ' +
+                    esc(counted.blockers) + ' blockers (' + esc(counted.shared_blockers) +
+                    ' shared), ' + esc(counted.frontier) + ' on the frontier.</div>';
+            }
+            const audit = (threadsReport || {}).open_status_audit || {};
+            const auditKeys = Object.keys(audit);
+            if (auditKeys.length) {
+                html += '<div class="legend-note">Status <code>open</code> is not a work signal on ' +
+                    'its own: ' + esc(auditKeys.map(function (k) {
+                        return audit[k] + ' ' + k + (audit[k] === 1 ? '' : 's');
+                    }).join(', ')) + '.</div>';
+            }
+            html += '<div class="legend-note">No timeline here: readiness is a statement about now.</div></div>';
+
+            html += orderedLayoutLegendHtml();
+
+            // Things the graph does not know about at all. They have no node
+            // to colour, so the legend is the only place they can appear.
+            const unreferenced = (threadsReport || {}).unreferenced || {};
+            const orphans = asArray(unreferenced.artefacts);
+            const orphanScripts = asArray(unreferenced.orphan_scripts);
+            if (orphans.length || orphanScripts.length) {
+                html += '<div class="legend-section"><h4>Not in the graph</h4>';
+                if (orphans.length) {
+                    html += '<div class="legend-note">' + orphans.length + ' artefact(s) on disk that ' +
+                        'no node references, e.g. ' +
+                        esc(orphans.slice(0, 3).map(function (a) { return a && a.path; })
+                            .filter(Boolean).join(', ')) +
+                        (orphans.length > 3 ? ', …' : '') + '</div>';
+                }
+                if (orphanScripts.length) {
+                    html += '<div class="legend-note">' + orphanScripts.length + ' script(s) no run node ' +
+                        'claims: ' + esc(orphanScripts.map(function (s) { return s && s.path; })
+                            .filter(Boolean).join(', ')) +
+                        '</div>';
+                }
+                html += '<div class="legend-note">See the full report file for the complete list.</div></div>';
+            }
+
+            legend.innerHTML = html;
+
+            // On a phone the ranked list has nowhere of its own to live, so
+            // it rides along inside the existing Legend disclosure.
+            if (isMobileLayout()) {
+                legend.innerHTML += '<div class="legend-section">' +
+                    fruitListHtml('Low-hanging fruit') + '</div>';
+            }
+        }
+
+        function fruitListHtml(heading) {
+            if (!threadsReport) return '';
+            let html = '<h4 class="fruit-heading">' + esc(heading) + '</h4>';
+            if (!threadsFruit.length) {
+                return html + '<div class="fruit-note">The report lists no actionable threads.</div>';
+            }
+            html += '<div class="fruit-note">' + threadsFruit.length +
+                ' threads, cheapest first, in the report\'s own ranking. ' +
+                'Click one to focus the graph on it.</div>';
+            threadsFruit.forEach(function (entry) {
+                const known = !!nodeIndex[entry.claim];
+                const info = threadsInfo[entry.claim] || {};
+                const key = info.readiness || 'neutral';
+                const label = entry.label || entry.claim;
+                html += '<button type="button" class="fruit-row"' +
+                    (known ? '' : ' disabled') +
+                    ' title="' + esc(truncate(entry.reason || '', 300)) + '"' +
+                    ' onclick="focusThread(\'' + jsAttr(entry.claim) + '\')">' +
+                    '<span class="fruit-rank">' + esc(entry.rank) + '</span>' +
+                    '<span class="fruit-swatch" style="background:' + esc(readinessColour(key)) + '"></span>' +
+                    '<span class="fruit-body">' + esc(truncate(label, 110)) +
+                    '<span class="fruit-tier">' + esc(entry.tier_name || '') +
+                    (entry.cheap ? ' · cheap' : '') + '</span></span></button>';
+            });
+            return html;
+        }
+
+        function renderFruitPanel() {
+            const panel = document.getElementById('fruit-panel');
+            if (!panel) return;
+            const show = renderMode === 'threads' && !!threadsReport && !isMobileLayout();
+            panel.classList.toggle('mode-hidden', !show);
+            panel.innerHTML = show ? fruitListHtml('Low-hanging fruit') : '';
+        }
+
+        // Clicking a ranked entry opens its details and narrows the graph
+        // to it and its neighbours. Reset View undoes it.
+        function focusThread(nodeId) {
+            if (!nodeIndex[nodeId]) {
+                showToast('No node for ' + nodeId + ' in this graph');
+                return;
+            }
+            showNodeDetails(nodeId);
+            focusOnNode(nodeId);
+        }
+
+        // ---- threads details ------------------------------------------------
+        function renderBlockerBlock(b, selfId) {
+            const gateCount = gateCountOf(b);
+            let html = '<div class="rel-item" style="border-left-color:' + esc(GATE_EDGE_STYLE.color) + '">' +
+                '<span class="rel-type" style="color:' + esc(shade(GATE_EDGE_STYLE.color, -0.15)) + '">' +
+                esc(b.label || b.key) + '</span> — ' + esc(blockerStateWord(b));
+            asArray((b.resolution || {}).resolution_evidence).forEach(function (e) {
+                if (!e || !e.text) return;
+                html += '<span class="rel-desc">' +
+                    (e.file ? esc(e.file) + (e.line ? ':' + esc(e.line) : '') + ' — ' : '') +
+                    esc(e.text) + '</span>';
+            });
+            if (gateCount > 1) {
+                html += '<span class="rel-desc">gates ' + gateCount + ' claims:</span>';
+                asArray(b.gates).forEach(function (g) {
+                    const claimId = gateClaimId(g);
+                    if (!claimId || claimId === selfId) return;
+                    const other = nodeIndex[claimId];
+                    html += '<div>' + (other
+                        ? '<span class="node-link" onclick="navigateToNode(\'' + jsAttr(claimId) + '\')">' +
+                          esc(other.label) + '</span>'
+                        : esc((g && g.label) || claimId)) + '</div>';
+                });
+            }
+            if (nodeIndex[b.nodeId] && b.nodeId !== selfId) {
+                html += '<div><span class="node-link" onclick="navigateToNode(\'' + jsAttr(b.nodeId) +
+                    '\')">go to the blocker</span></div>';
+            }
+            html += '</div>';
+            return html;
+        }
+
+        function renderQuotedResult(quoted) {
+            const entries = Array.isArray(quoted) ? quoted : (quoted ? [quoted] : []);
+            let html = '';
+            entries.forEach(function (q) {
+                if (!q) return;
+                if (typeof q === 'string') {
+                    html += '<div class="quoted-result">' + esc(q) + '</div>';
+                    return;
+                }
+                const lines = asArray(q.lines).join('\n') || String(q.text || '');
+                if (!lines) return;
+                html += '<div class="fruit-note" style="margin-bottom:2px">' + esc(q.script || q.file || '') +
+                    (q.cell === undefined ? '' : ' — cell ' + esc(q.cell)) + '</div>' +
+                    '<div class="quoted-result">' + esc(lines) + '</div>';
+            });
+            return html;
+        }
+
+        function renderThreadsDetail(node) {
+            const key = readinessOf(node);
+            let html = renderField('Readiness',
+                '<span class="readiness-pill" style="background:' + esc(readinessColour(key)) + '">' +
+                esc(readinessLabel(key)) + '</span>' +
+                '<div class="fruit-note" style="margin-top:6px">' + esc(READINESS[key].note) + '</div>');
+
+            if (!threadsReport) {
+                return html + renderField('Report',
+                    'No <code>_data/threads.json</code> was loaded, so no readiness evidence is available.');
+            }
+
+            const info = threadsInfo[node.id];
+            if (!info) {
+                return html + renderField('Report',
+                    '<span style="color:#7f8c8d">The threads report does not mention this node.</span>');
+            }
+
+            const thread = info.openThread;
+            if (thread) {
+                html += renderField('Report verdict', esc(thread.verdict || thread.readiness || 'unclassified') +
+                    (thread.rank_tier === undefined ? '' : ' (tier ' + esc(Number(thread.rank_tier) + 1) + ')'));
+                if (thread.reason) html += renderField('Why', esc(thread.reason));
+                if (asArray(thread.pending_language).length) {
+                    html += renderField('Pending-work language in the record',
+                        esc(thread.pending_language.join(' · ')));
+                }
+            }
+
+            if (info.fruit) {
+                html += renderField('Ranked', '#' + esc(info.fruit.rank) + ' of ' + threadsFruit.length +
+                    ' — ' + esc(info.fruit.tier_name || '') + (info.fruit.cheap ? ' (cheap)' : ''));
+                if (!thread && info.fruit.reason) html += renderField('Why', esc(info.fruit.reason));
+            }
+
+            const quoted = (info.answered && info.answered.quoted_result !== undefined &&
+                    info.answered.quoted_result !== null &&
+                    String(info.answered.quoted_result).length !== 0)
+                ? info.answered.quoted_result
+                : (info.fruit && info.fruit.quoted_result) || [];
+            const quotedHtml = renderQuotedResult(quoted);
+            if (quotedHtml) html += renderField('The result, already on disk', quotedHtml);
+
+            if (info.answered) {
+                if (asArray(info.answered.verdict_edges).length === 0 &&
+                    asArray(info.answered.tested_by).length) {
+                    html += renderField('Graph says',
+                        esc(asArray(info.answered.tested_by).map(function (t) {
+                            return (t && (t.label || t.id)) || String(t);
+                        }).join('; ')) +
+                        ' — and no supports / refutes / qualifies / corrects edge back.');
+                }
+                let prose = '';
+                asArray(info.answered.prose_says_not_run).forEach(function (p) {
+                    if (!p) return;
+                    prose += '<div class="rel-desc">' + esc(p.file || '') +
+                        (p.line ? ':' + esc(p.line) : '') + ' — ' + esc(truncate(p.text, 240)) + '</div>';
+                });
+                if (prose) html += renderField('The record still says "not run"', prose);
+            }
+
+            if (info.blockers.length) {
+                let blocked = '';
+                info.blockers.forEach(function (b) { blocked += renderBlockerBlock(b, node.id); });
+                html += renderField('Blocked by', blocked);
+            }
+
+            if (info.gates) {
+                let gates = '<div class="fruit-note">This node is the blocker — ' +
+                    esc(blockerStateWord(info.gates)) + '.</div>';
+                asArray(info.gates.gates).forEach(function (g) {
+                    const claimId = gateClaimId(g);
+                    if (!claimId) return;
+                    const other = nodeIndex[claimId];
+                    gates += '<div class="rel-item" style="border-left-color:' + esc(GATE_EDGE_STYLE.color) + '">' +
+                        (other
+                            ? '<span class="node-link" onclick="navigateToNode(\'' + jsAttr(claimId) + '\')">' +
+                              esc(other.label) + '</span>'
+                            : esc((g && g.label) || claimId));
+                    gateQuotes(g).forEach(function (q) {
+                        gates += '<span class="rel-desc">' + esc(truncate(q, 320)) + '</span>';
+                    });
+                    gates += '</div>';
+                });
+                asArray((info.gates.resolution || {}).resolution_evidence).forEach(function (e) {
+                    if (!e || !e.text) return;
+                    gates += '<div class="rel-desc">' +
+                        (e.file ? esc(e.file) + (e.line ? ':' + esc(e.line) : '') + ' — ' : '') +
+                        esc(e.text) + '</div>';
+                });
+                html += renderField('Gates (' + esc(gateCountOf(info.gates)) + ')', gates);
+            }
+
+            if (info.ledger) {
+                html += renderField('Execution ledger',
+                    (info.ledger.script ? esc(info.ledger.script) : 'no script recorded') +
+                    (info.ledger.exists === false ? ' — not on disk' : '') +
+                    (info.ledger.cells_total
+                        ? ' — ' + esc(info.ledger.cells_with_outputs) + ' of ' +
+                          esc(info.ledger.cells_total) + ' cells carry output'
+                        : '') +
+                    (info.ledger.note ? '<div class="rel-desc">' + esc(info.ledger.note) + '</div>' : ''));
+            }
+
+            if (info.frontier) {
+                html += renderField('Frontier',
+                    'Nothing downstream: no incoming corrects / supersedes / qualifies / builds-on.' +
+                    (asArray(info.frontier.incoming_edges).length
+                        ? ' Incoming: ' + esc(info.frontier.incoming_edges.join(', ')) + '.'
+                        : ' No incoming edges at all.') +
+                    (info.frontier.source_doc ? ' From ' + esc(info.frontier.source_doc) + '.' : ''));
+            }
+
+            if (info.thin) {
+                html += renderField('Undeveloped',
+                    'Degree ' + esc(info.thin.degree) + ' — introduced and never connected onward' +
+                    (asArray(info.thin.edge_types).length
+                        ? ' (only ' + esc(info.thin.edge_types.join(', ')) + ').' : '.'));
+            } else if (info.silent) {
+                html += renderField('Undeveloped',
+                    'No epistemic edge: degree ' + esc(info.silent.degree) +
+                    (asArray(info.silent.edge_types).length
+                        ? ', all of it ' + esc(info.silent.edge_types.join(', ')) + '.' : '.'));
+            }
+
+            return html;
+        }
+
+        // Show and hide the controls that only make sense in one mode.
+        function applyModeVisibility() {
+            const threads = renderMode === 'threads';
+            const toggle = function (id, hidden) {
+                const el = document.getElementById(id);
+                if (el) el.classList.toggle('mode-hidden', hidden);
+            };
+            toggle('readiness-chips', !threads);
+            // Threads swaps the status row for the readiness row rather than
+            // adding one, so the chip bar keeps its two groups.
+            toggle('status-chips', threads);
+            toggle('fruit-panel', !threads);
+            // The timeline scrubs asserted dates. Readiness is a statement
+            // about the tree as it stands right now, so Threads has none.
+            toggle('timeline-bar', threads);
+            toggle('colour-mode-controls', threads);
+            updateViewSwitch();
+            // Switching modes swaps which chip groups are live, so the
+            // Filters count is recomputed and any open overlay is closed
+            // before its contents change underneath it.
+            closeMobilePanels();
+            updateFilterSummary();
+        }
+
+        async function selectGraph(key) {
+            const want = (key === 'threads') ? 'threads' : 'evidence';
+            if (want === currentGraphKey && network !== null) return;
+            const previous = currentGraphKey;
+            currentGraphKey = want;
+            const loading = document.getElementById('loading');
+            if (loading) {
+                loading.textContent = (want === 'threads')
+                    ? 'Loading Threads view...'
+                    : 'Loading evidence graph...';
+                loading.classList.remove('hidden');
+            }
+            try {
+                await loadAndInitialize();
+                showToast((want === 'threads') ? 'Threads view loaded' : 'Evidence graph loaded');
+            } catch (error) {
+                console.error('Failed to switch graph:', error);
+                currentGraphKey = previous;
+                const select = document.getElementById('graph-select');
+                if (select) select.value = previous;
+                showToast('Could not load the view: ' + error.message);
+            }
+            if (loading) loading.classList.add('hidden');
+        }
+
+        // =====================================================================
+        // Ordered arrival layout. See the ORDERED_* block above for why.
+        //
+        // Every decision here is a total order over data that is already on
+        // the node record. Lane order comes from ORDERED_LANES, band order
+        // from the parsed assertion date, position inside a cell from the
+        // id. Nothing consults a random seed, the clock or the previous
+        // render. The only input besides the data is the viewport class
+        // (wide or narrow), never a continuous measurement, which is what
+        // makes two consecutive loads produce identical coordinates.
+        // =====================================================================
+        function orderedDateKey(node) {
+            const t = node ? node.asserted : null;
+            return (t === null || t === undefined || !isFinite(t)) ? '' : String(t);
+        }
+
+        function orderedLanesFor(nodes) {
+            const lanes = ORDERED_LANES.filter(function (type) {
+                return nodes.some(function (n) { return (n.entityType || '') === type; });
+            });
+            // A type the vocabulary has never seen still gets a lane of its
+            // own rather than being dropped into another lane. Appended in
+            // sorted order, so it is deterministic too.
+            const extra = [];
+            nodes.forEach(function (n) {
+                const type = n.entityType || 'unknown';
+                if (lanes.indexOf(type) === -1 && extra.indexOf(type) === -1) extra.push(type);
+            });
+            extra.sort();
+            return lanes.concat(extra);
+        }
+
+        function orderedDateBands(nodes) {
+            const keys = [];
+            nodes.forEach(function (n) {
+                const key = orderedDateKey(n);
+                if (keys.indexOf(key) === -1) keys.push(key);
+            });
+            // Undated last. No recorded date belongs after the record.
+            keys.sort(function (a, b) {
+                if (a === b) return 0;
+                if (a === '') return 1;
+                if (b === '') return -1;
+                return Number(a) - Number(b);
+            });
+            return keys;
+        }
+
+        // The two shapes of the grid. `transposed` is the narrow-screen
+        // class (type down, date across). Reading the class through one
+        // function keeps the discrete-class rule in one place.
+        function orderedGridMetrics() {
+            if (isMobileLayout()) {
+                return {
+                    transposed: true,
+                    lanePitch: ORDERED_NARROW_LANE_PITCH,
+                    bandPitch: ORDERED_NARROW_BAND_PITCH,
+                    laneGap: ORDERED_NARROW_LANE_GAP,
+                    bandGap: ORDERED_NARROW_DATE_GAP
+                };
+            }
+            return {
+                transposed: false,
+                lanePitch: ORDERED_COL,
+                bandPitch: ORDERED_ROW,
+                laneGap: ORDERED_LANE_GAP,
+                bandGap: ORDERED_DATE_GAP
+            };
+        }
+
+        // Pins every node in `nodes` onto the ordered grid by writing x, y
+        // and fixed onto the node records. Returns true when it pinned
+        // something. The same integers come out on every call for the same
+        // data and viewport class, which is what Back to the index and the
+        // round trip through Threads both rely on.
+        function applyOrderedLayout(nodes) {
+            if (!nodes || !nodes.length) return false;
+
+            const lanes = orderedLanesFor(nodes);
+            const bands = orderedDateBands(nodes);
+            if (!lanes.length || !bands.length) return false;
+
+            const grid = orderedGridMetrics();
+
+            // Bucket into (lane, band) cells, each sorted by id.
+            const cells = {};
+            nodes.forEach(function (node) {
+                const lane = lanes.indexOf(node.entityType || 'unknown');
+                const band = bands.indexOf(orderedDateKey(node));
+                const key = lane + '|' + band;
+                if (!cells[key]) cells[key] = [];
+                cells[key].push(node);
+            });
+            Object.keys(cells).forEach(function (key) {
+                cells[key].sort(function (a, b) {
+                    return a.id < b.id ? -1 : (a.id > b.id ? 1 : 0);
+                });
+            });
+
+            // A lane is as wide as its busiest cell needs to stay about
+            // ORDERED_CELL_ROWS tall, capped so no lane runs away.
+            const laneCols = lanes.map(function (type, lane) {
+                let max = 0;
+                bands.forEach(function (b, band) {
+                    const cell = cells[lane + '|' + band];
+                    if (cell) max = Math.max(max, cell.length);
+                });
+                return clamp(Math.ceil(max / ORDERED_CELL_ROWS), 1, ORDERED_MAX_LANE_COLS);
+            });
+
+            // A band is as tall as the tallest cell in it, so bands never
+            // overlap.
+            const bandRows = bands.map(function (b, band) {
+                let max = 1;
+                lanes.forEach(function (type, lane) {
+                    const cell = cells[lane + '|' + band];
+                    if (cell) max = Math.max(max, Math.ceil(cell.length / laneCols[lane]));
+                });
+                return max;
+            });
+
+            // Positions are computed on the two grid axes first and mapped
+            // onto x and y at the end, which makes the transposed narrow
+            // layout one branch instead of a second copy of the arithmetic.
+            const laneAt = [];
+            let laneSpan = 0;
+            lanes.forEach(function (type, lane) {
+                laneAt.push(laneSpan);
+                laneSpan += laneCols[lane] * grid.lanePitch + grid.laneGap;
+            });
+            laneSpan = Math.max(0, laneSpan - grid.laneGap);
+
+            const bandAt = [];
+            let bandSpan = 0;
+            bands.forEach(function (b, band) {
+                bandAt.push(bandSpan);
+                bandSpan += bandRows[band] * grid.bandPitch + grid.bandGap;
+            });
+            bandSpan = Math.max(0, bandSpan - grid.bandGap);
+
+            // Centred on the origin, so vis has nothing left to shift.
+            Object.keys(cells).forEach(function (key) {
+                const parts = key.split('|');
+                const lane = Number(parts[0]);
+                const band = Number(parts[1]);
+                const cols = laneCols[lane];
+                cells[key].forEach(function (node, i) {
+                    const along = laneAt[lane] + (i % cols) * grid.lanePitch - laneSpan / 2;
+                    const down = bandAt[band] + Math.floor(i / cols) * grid.bandPitch - bandSpan / 2;
+                    node.x = Math.round(grid.transposed ? down : along);
+                    node.y = Math.round(grid.transposed ? along : down);
+                    node.fixed = { x: true, y: true };
+                });
+            });
+
+            // Where the axis headings hang, in world coordinates. Computed
+            // here because this is the only place that knows the grid
+            // arithmetic. Band headings anchor to where the band begins,
+            // where the empty band gap is, not to the occupied middle.
+            const laneCentres = lanes.map(function (type, lane) {
+                return Math.round(laneAt[lane] + ((laneCols[lane] - 1) / 2) * grid.lanePitch - laneSpan / 2);
+            });
+            const bandAnchors = bands.map(function (b, band) {
+                return Math.round(bandAt[band] - grid.bandPitch * 0.36 - bandSpan / 2);
+            });
+
+            orderedLayout = {
+                lanes: lanes,
+                laneCols: laneCols,
+                bands: bands,
+                bandRows: bandRows,
+                transposed: grid.transposed,
+                laneAxis: grid.transposed ? 'y' : 'x',
+                bandAxis: grid.transposed ? 'x' : 'y',
+                laneCentres: laneCentres,
+                bandAnchors: bandAnchors,
+                width: grid.transposed ? bandSpan : laneSpan,
+                height: grid.transposed ? laneSpan : bandSpan
+            };
+            return true;
+        }
+
+        function orderedNarrowLayout() {
+            return orderedLayoutActive && !!orderedLayout && orderedLayout.transposed === true;
+        }
+
+        // A leading question prefix is type boilerplate, and the shape
+        // already says question. Inside a label-inside shape, where the
+        // clip is only a few characters wide, those characters are worth
+        // more spent on the words that differ between questions.
+        const LABEL_TYPE_PREFIX = /^Q:\s*/;
+
+        // The label a node is drawn with. In the ordered index the label is
+        // a scanning aid, so it is clipped to a fixed width. The full text
+        // stays on the node record, in the tooltip and in the details
+        // panel. On the narrow index no caption is drawn at all. The blank
+        // is a single space, not the empty string: vis only re-measures a
+        // label when the new value is a non-empty string, so an empty
+        // string would leave stale label metrics sizing the node.
+        function nodeDisplayLabel(node) {
+            if (!orderedLayoutActive || exploreMode) return node.label;
+            if (orderedNarrowLayout()) return ORDERED_NARROW_BLANK_LABEL;
+            const inside = LABEL_INSIDE_SHAPES.indexOf(node.shape) !== -1;
+            const text = inside ? node.label.replace(LABEL_TYPE_PREFIX, '') : node.label;
+            return truncate(text, inside ? ORDERED_INSIDE_LABEL_CHARS : ORDERED_LABEL_CHARS);
+        }
+
+        // How wide a label may grow. Shapes that draw their label inside
+        // are sized by that label, so without a cap a long question title
+        // becomes a disc wide enough to swallow its neighbours, in the
+        // network view as much as in the index.
+        function nodeWidthConstraint(node) {
+            if (!orderedLayoutActive || exploreMode) {
+                return LABEL_INSIDE_SHAPES.indexOf(node.shape) !== -1
+                    ? { maximum: NETWORK_INSIDE_LABEL_WIDTH }
+                    : false;
+            }
+            const inside = LABEL_INSIDE_SHAPES.indexOf(node.shape) !== -1;
+            if (orderedNarrowLayout()) {
+                return inside
+                    ? { minimum: ORDERED_NARROW_INSIDE_WIDTH, maximum: ORDERED_NARROW_INSIDE_WIDTH }
+                    : false;
+            }
+            return inside
+                ? { maximum: ORDERED_INSIDE_LABEL_WIDTH }
+                : { maximum: ORDERED_LABEL_WIDTH };
+        }
+
+        // Index node sizes compress the configured sizes while keeping the
+        // ratios between shapes. On the narrow index the ceiling rises,
+        // because the node is the only thing in its cell and is also the
+        // tap target.
+        function nodeDisplaySize(node) {
+            if (!orderedLayoutActive || exploreMode) return node.size;
+            const ceiling = orderedNarrowLayout() ? ORDERED_NARROW_NODE_MAX : ORDERED_NODE_MAX;
+            const floor = Math.max(ORDERED_NODE_MIN, Math.round(ceiling * 0.6));
+            const raw = Number(node.size);
+            if (!isFinite(raw) || raw <= 0) return ceiling;
+            return clamp(Math.round(raw * ceiling / ORDERED_NODE_REF), floor, ceiling);
+        }
+
+        function nodeDisplayFont(node) {
+            if (!orderedLayoutActive || exploreMode) {
+                return node.font ||
+                    { size: node.nodeType === 'claim' ? 14 : 12, color: '#2c3e50' };
+            }
+            const size = (node.nodeType === 'claim') ? ORDERED_FONT : ORDERED_FONT_SMALL;
+            return { size: size, color: '#2c3e50' };
+        }
+
+        // =====================================================================
+        // Quiet edges. An index separates related nodes on purpose, so its
+        // edges are long. On arrival they recede, and they return at full
+        // strength the moment a relationship is the question: hovering or
+        // selecting a node, searching, exploring in physics, or reading
+        // Threads, where the gate edges are the point of the view.
+        //
+        // Only color.opacity and the edge label font are written here.
+        // Hidden flags, widths, colours and dashes belong to other code,
+        // and nothing here touches a coordinate.
+        // =====================================================================
+        function edgesShouldRecede() {
+            return indexViewActive() &&
+                renderMode !== 'threads' && !searchTerm;
+        }
+
+        function applyEdgeEmphasis() {
+            if (!edgesDataSet || !allEdges || !allEdges.length) return;
+            const recede = edgesShouldRecede();
+            const focus = recede ? edgeFocusNodeId : null;
+            const signature = recede ? ('quiet:' + (focus || '')) : 'loud';
+            if (signature === edgeEmphasisSignature) return;
+            edgeEmphasisSignature = signature;
+
+            edgesDataSet.update(allEdges.map(function (edge) {
+                const loud = !recede ||
+                    (focus !== null && (edge.from === focus || edge.to === focus));
+                const base = (edge.color && typeof edge.color === 'object')
+                    ? edge.color
+                    : (typeof edge.color === 'string' ? { color: edge.color } : {});
+                const full = (base.opacity === undefined) ? 1 : base.opacity;
+                return {
+                    id: edge.id,
+                    color: Object.assign({}, base, {
+                        opacity: loud ? full : ORDERED_EDGE_QUIET_OPACITY
+                    }),
+                    // The edge label is drawn on a white halo at full
+                    // strength regardless of edge opacity, so quieting the
+                    // line alone would leave stencilled words across the
+                    // index.
+                    font: loud ? (edge.font || { size: 10 }) : { size: 0 }
+                };
+            }));
+        }
+
+        function setEdgeFocus(nodeId) {
+            const next = nodeId || null;
+            if (next === edgeFocusNodeId) return;
+            edgeFocusNodeId = next;
+            applyEdgeEmphasis();
+        }
+
+        // =====================================================================
+        // Edge weight on narrow screens. Kept separate from emphasis on
+        // purpose: emphasis writes opacity and font, this writes width and
+        // arrows, and neither rewrites the other's fields on a hover.
+        // Width has no input into layout or fit, so scaling it can never
+        // move a node.
+        // =====================================================================
+        function narrowEdgeScale() {
+            return isMobileLayout() ? NARROW_EDGE_SCALE : 1;
+        }
+
+        // vis accepts arrows as a string or as an object. Only the object
+        // form carries a scaleFactor, so the string is parsed rather than
+        // replaced. An edge drawn without a head must not grow one here.
+        function arrowsAtScale(raw, scale) {
+            if (raw && typeof raw === 'object') return raw;
+            const ends = String(raw === undefined || raw === null ? 'to' : raw)
+                .split(';')
+                .map(function (s) { return s.trim(); })
+                .filter(Boolean);
+            const spec = {};
+            ['to', 'from', 'middle'].forEach(function (end) {
+                spec[end] = { enabled: ends.indexOf(end) !== -1, scaleFactor: scale };
+            });
+            return spec;
+        }
+
+        function applyEdgeWeight() {
+            if (!edgesDataSet || !allEdges || !allEdges.length) return;
+            const scale = narrowEdgeScale();
+            const signature = String(scale);
+            if (signature === edgeWeightSignature) return;
+            edgeWeightSignature = signature;
+            const narrow = scale !== 1;
+            edgesDataSet.update(allEdges.map(function (edge) {
+                return {
+                    id: edge.id,
+                    // Rebuilt from the edge record every time, never read
+                    // back from a previously scaled row, so crossing the
+                    // breakpoint twice cannot compound the scale.
+                    width: edge.width * scale,
+                    arrows: narrow ? arrowsAtScale(edge.arrows, scale) : edge.arrows
+                };
+            }));
+        }
+
+        // The head-to-node ink ratio, printed for the next person to touch
+        // NARROW_EDGE_SCALE. vis geometry is asked directly, so the number
+        // cannot drift away from what is drawn.
+        function reportNarrowArrowWeight() {
+            if (!network || !edgesDataSet || narrowEdgeScale() === 1) return;
+            const median = function (values) {
+                if (!values.length) return 0;
+                const s = values.slice().sort(function (a, b) { return a - b; });
+                const m = s.length >> 1;
+                return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2;
+            };
+            let ctx;
+            try {
+                ctx = document.querySelector('#graph canvas').getContext('2d');
+            } catch (e) { return; }
+            const lengths = [];
+            Object.keys(network.body.edges).forEach(function (id) {
+                const edge = network.body.edges[id];
+                if (!edge || !edge.edgeType) return;
+                const values = edge.getFormattingValues();
+                if (values.hidden || !values.toArrow) return;
+                try {
+                    const data = edge.edgeType.getArrowData(
+                        ctx, 'to', edge.edgeType.getViaNode(), false, false, values);
+                    if (data && isFinite(data.length)) lengths.push(data.length);
+                } catch (e) { /* an edge vis cannot place has no head to measure */ }
+            });
+            const sizes = [];
+            Object.keys(network.body.nodes).forEach(function (id) {
+                const node = network.body.nodes[id];
+                if (!node || !node.options || node.options.hidden) return;
+                const size = Number(node.options.size);
+                if (isFinite(size) && size > 0) sizes.push(size);
+            });
+            if (!lengths.length || !sizes.length) return;
+            const head = 0.27 * Math.pow(median(lengths), 2);
+            const node = Math.PI * Math.pow(median(sizes), 2);
+            console.log('Narrow index arrows: scale ' + NARROW_EDGE_SCALE.toFixed(3) +
+                ', median head ' + median(lengths).toFixed(1) + ' units = ' + head.toFixed(0) +
+                'u^2 against a median node of ' + node.toFixed(0) + 'u^2 — ' +
+                (head / node * 100).toFixed(1) + '% (budget <= ' +
+                (NARROW_ARROW_INK_BUDGET * 100).toFixed(0) + '%)');
+        }
+
+        // The one number the grid pitch solves for. Effective label size is
+        // font size times zoom. If this prints below the target on a wide
+        // screen, the constants are wrong for the data.
+        function reportOrderedLegibility() {
+            if (!network || !orderedLayout) return;
+            const scale = network.getScale();
+            const px = ORDERED_FONT * scale;
+            console.log('Ordered index: ' +
+                (orderedLayout.transposed ? 'narrow (transposed, captions off)' : 'wide') +
+                ', fit scale ' + scale.toFixed(3) +
+                ', effective label ' + px.toFixed(2) + 'px' +
+                (orderedLayout.transposed
+                    ? ' — not drawn on the narrow index'
+                    : ' (target >= ' + ORDERED_TARGET_LABEL_PX + 'px)'));
+        }
+
+        // On the narrow index a search re-frames on what survived it, so
+        // the reader is not left hunting a few small dots at full extent.
+        function frameNarrowSearch() {
+            if (!orderedNarrowLayout() || !network || !nodesDataSet) return;
+            const alive = nodesDataSet.get().filter(function (n) { return n.hidden !== true; });
+            if (!alive.length) return;
+            network.fit({ nodes: alive.map(function (n) { return n.id; }), animation: false });
+        }
+
+        // =====================================================================
+        // Driving the view switch. Two readings of one graph share the same
+        // nodes, edges, DataSets and network. Only layout, typography and
+        // default scope differ, so nothing here touches layoutOverride and
+        // there is no layout to leak when switching between Evidence and
+        // Threads. exploreMode is the single flag: true means the network
+        // view (physics running, nothing pinned), false means the index.
+        //
+        // Entering the network view releases every node without writing a
+        // coordinate, so the solver starts fresh rather than from the grid.
+        // Entering the index recomputes the grid from the data, so the
+        // exact same integers return. Physics itself is never switched
+        // off: with every node pinned the solver has nothing to integrate.
+        // =====================================================================
+        function indexViewActive() {
+            return orderedLayoutActive && !exploreMode;
+        }
+
+        function currentView() {
+            return exploreMode ? VIEW_NETWORK : VIEW_INDEX;
+        }
+
+        function viewSwitchAvailable() {
+            return orderedLayoutActive && !!network && !!nodesDataSet;
+        }
+
+        function updateViewSwitch() {
+            const view = currentView();
+            // Both switches from one place. The chip bar group is the
+            // desktop control. The floating group is its phone twin on the
+            // canvas, shown only while an index exists to switch to.
+            ['view-switch', 'view-float'].forEach(function (id) {
+                const group = document.getElementById(id);
+                if (!group) return;
+                group.classList.toggle('mode-hidden', !orderedLayoutActive);
+                if (id === 'view-float') {
+                    group.classList.toggle('view-float-visible', orderedLayoutActive);
+                }
+            });
+            [[VIEW_NETWORK, 'view-network'], [VIEW_INDEX, 'view-index'],
+             [VIEW_NETWORK, 'view-float-network'], [VIEW_INDEX, 'view-float-index']
+            ].forEach(function (pair) {
+                const el = document.getElementById(pair[1]);
+                if (!el) return;
+                const on = orderedLayoutActive && pair[0] === view;
+                el.classList.toggle('view-active', on);
+                if (typeof el.setAttribute === 'function') {
+                    el.setAttribute('aria-pressed', on ? 'true' : 'false');
+                }
+            });
+            const btn = document.getElementById('btn-explore');
+            if (btn) {
+                btn.textContent = exploreMode ? 'Back to the index' : 'Explore';
+                if (typeof btn.setAttribute === 'function') {
+                    btn.setAttribute('aria-pressed', exploreMode ? 'true' : 'false');
+                }
+                btn.classList.toggle('mode-hidden', !orderedLayoutActive);
+            }
+        }
+
+        function updateExploreButton() {
+            updateViewSwitch();
+        }
+
+        // options.remember === false leaves the standing preference alone.
+        // options.scope === 'keep' leaves the chip rows alone.
+        function setViewMode(view, options) {
+            const want = (view === VIEW_NETWORK) ? VIEW_NETWORK : VIEW_INDEX;
+            const opts = options || {};
+
+            if (opts.remember !== false) {
+                storeView(want);
+            }
+            if (!viewSwitchAvailable() || want === currentView()) {
+                updateViewSwitch();
+                return;
+            }
+            exploreMode = (want === VIEW_NETWORK);
+
+            // The index is entered from the data, never from whatever is
+            // on screen. Recomputing here also covers a window that crossed
+            // the narrow breakpoint while the network view was showing.
+            if (!exploreMode) applyOrderedLayout(allNodes);
+
+            nodesDataSet.update(allNodes.map(function (node) {
+                const record = {
+                    id: node.id,
+                    label: nodeDisplayLabel(node),
+                    widthConstraint: nodeWidthConstraint(node),
+                    size: nodeDisplaySize(node),
+                    font: nodeDisplayFont(node)
+                };
+                if (exploreMode) {
+                    record.fixed = false;
+                } else {
+                    if (node.x !== undefined) record.x = node.x;
+                    if (node.y !== undefined) record.y = node.y;
+                    record.fixed = (node.fixed === undefined) ? false : node.fixed;
+                }
+                return record;
+            }));
+
+            // Each view arrives on its own default scope. The network view
+            // is the whole graph. The index on the evidence graph is the
+            // claims. Threads opens on everything it has.
+            if (opts.scope !== 'keep') {
+                focusedNodeIds = null;
+                applyDefaultTypeSelection();
+                syncChipClasses();
+            }
+
+            network.setOptions({ physics: { enabled: true } });
+            applyEdgeWeight();
+            applyVisualState();
+
+            if (exploreMode) {
+                try { network.startSimulation(); } catch (e) { /* older vis builds */ }
+                // Frame the released graph now and again once it settles.
+                // The solver expands far past the index extent while the
+                // camera still holds the index zoom, and the first-load
+                // framing does not re-run on an existing network.
+                network.fit();
+                network.once('stabilizationIterationsDone', function () {
+                    if (exploreMode && network) network.fit({ animation: true });
+                });
+                try { network.stabilize(60); } catch (e) { /* older vis builds */ }
+                showToast('Network view: physics on. Drag nodes; Index restores the ordered grid.');
+            } else {
+                try { network.stopSimulation(); } catch (e) { /* older vis builds */ }
+                // Redraw before fitting. vis sizes a node when it draws it,
+                // and fit reads those cached sizes. Fitting straight after
+                // rewriting every label would measure the other view
+                // captions and land at an unreadable zoom.
+                setTimeout(function () {
+                    if (!indexViewActive() || !network) return;
+                    network.redraw();
+                    fitOrderedLayout();
+                    updateAxisOverlay();
+                    reportOrderedLegibility();
+                    reportNarrowArrowWeight();
+                }, 60);
+                showToast('Index view: type across, date down');
+            }
+            updateViewSwitch();
+            updateAxisOverlay();
+            updateSearchStatus();
+        }
+
+        function setExploreMode(on) {
+            setViewMode(on ? VIEW_NETWORK : VIEW_INDEX);
+        }
+
+        function toggleExplore(force) {
+            setExploreMode(force === undefined ? !exploreMode : !!force);
+        }
+
+        // Frame the ordered index. Only the camera moves here, never a
+        // node, so the arrival coordinates stay byte-identical.
+        //
+        // The fit covers the visible nodes, then the zoom is clamped into
+        // the band where captions stay readable. If holding the floor
+        // means the grid overflows the window, the top edge is aligned and
+        // the reader pans. Finally the camera shifts just enough to clear
+        // the legend overlay, measured rather than guessed.
+        function fitOrderedLayout() {
+            if (!network) return;
+            if (isMobileLayout()) {
+                network.fit({ animation: false });
+                return;
+            }
+            const shown = nodesDataSet
+                ? nodesDataSet.get().filter(function (n) { return n.hidden !== true; })
+                : [];
+            const shownIds = shown.map(function (n) { return n.id; });
+            if (shownIds.length) {
+                network.fit({ nodes: shownIds, animation: false });
+            } else {
+                network.fit({ animation: false });
+            }
+            const fitted = network.getScale();
+            const floorScale = (ORDERED_TARGET_LABEL_PX + 0.25) / ORDERED_FONT;
+            const clampedScale = Math.min(Math.max(fitted, floorScale), 1);
+            if (isFinite(clampedScale) && clampedScale !== fitted && shownIds.length) {
+                const positions = network.getPositions(shownIds);
+                let top = Infinity, leftW = Infinity, rightW = -Infinity;
+                shownIds.forEach(function (id) {
+                    const p = positions[id];
+                    if (!p) return;
+                    if (p.y < top) top = p.y;
+                    if (p.x < leftW) leftW = p.x;
+                    if (p.x > rightW) rightW = p.x;
+                });
+                const graphEl = document.getElementById('graph');
+                const viewH = graphEl ? graphEl.clientHeight : 0;
+                const centreY = (clampedScale > fitted && isFinite(top) && viewH)
+                    ? top + (viewH / 2 - ORDERED_ROW) / clampedScale
+                    : network.getViewPosition().y;
+                const centreX = (isFinite(leftW) && isFinite(rightW))
+                    ? (leftW + rightW) / 2
+                    : network.getViewPosition().x;
+                network.moveTo({
+                    position: { x: centreX, y: centreY },
+                    scale: clampedScale,
+                    animation: false
+                });
+            }
+            const legend = document.getElementById('legend');
+            const graph = document.getElementById('graph');
+            if (!legend || !graph || !nodesDataSet) return;
+            if (typeof getComputedStyle === 'function' &&
+                getComputedStyle(legend).display === 'none') return;
+            const legendRect = legend.getBoundingClientRect();
+            const graphRect = graph.getBoundingClientRect();
+            const overlay = legendRect.width;
+            const canvas = graphRect.width;
+            if (!overlay || !canvas || overlay > canvas * 0.45) return;
+            const scale = network.getScale();
+            if (!isFinite(scale) || scale <= 0) return;
+
+            const hidden = {};
+            nodesDataSet.get().forEach(function (n) { if (n.hidden === true) hidden[n.id] = true; });
+            const positions = network.getPositions();
+            let left = Infinity, right = -Infinity;
+            Object.keys(positions).forEach(function (id) {
+                if (hidden[id]) return;
+                const x = network.canvasToDOM(positions[id]).x;
+                if (x < left) left = x;
+                if (x > right) right = x;
+            });
+            if (!isFinite(left)) return;
+            const pad = (ORDERED_LABEL_WIDTH / 2) * scale;
+            left -= pad;
+            right += pad;
+
+            const want = (legendRect.right - graphRect.left) + 10 - left;
+            const room = canvas - 8 - right;
+            const shift = Math.max(0, Math.min(want, room));
+            if (shift < 1) return;
+            const centre = network.getViewPosition();
+            network.moveTo({
+                position: { x: centre.x - shift / scale, y: centre.y },
+                scale: scale,
+                animation: false
+            });
+        }
+
+        // =====================================================================
+        // Axis headings. The grid means type across and date down, and the
+        // headings say so on the page. They are HTML positioned over the
+        // canvas, not canvas text, so they stay at a fixed readable size
+        // at every zoom. Only lanes and bands with a visible node are
+        // named. The overlay never takes pointer events.
+        // =====================================================================
+        let axisOverlayItems = [];
+        let axisOverlayKey = null;
+        let axisOverlayView = null;
+
+        function axisBandText(band) {
+            if (band === '') return 'undated';
+            const t = Number(band);
+            return isFinite(t) ? formatDate(t) : String(band);
+        }
+
+        function updateAxisOverlay() {
+            const overlay = document.getElementById('axis-overlay');
+            if (!overlay) return;
+            const show = !!(indexViewActive() && orderedLayout && network);
+            overlay.classList.toggle('axis-visible', show);
+            if (!show) {
+                if (axisOverlayItems.length) overlay.innerHTML = '';
+                axisOverlayItems = [];
+                axisOverlayKey = null;
+                axisOverlayView = null;
+                return;
+            }
+
+            const hidden = {};
+            (nodesDataSet ? nodesDataSet.get() : []).forEach(function (n) {
+                if (n.hidden === true) hidden[n.id] = true;
+            });
+            const laneLive = {}, bandLive = {};
+            allNodes.forEach(function (node) {
+                if (hidden[node.id]) return;
+                const lane = orderedLayout.lanes.indexOf(node.entityType || 'unknown');
+                const band = orderedLayout.bands.indexOf(orderedDateKey(node));
+                if (lane !== -1) laneLive[lane] = true;
+                if (band !== -1) bandLive[band] = true;
+            });
+
+            const key = orderedLayout.laneAxis + ':' +
+                Object.keys(laneLive).join(',') + '/' + Object.keys(bandLive).join(',');
+            if (key !== axisOverlayKey) {
+                axisOverlayKey = key;
+                axisOverlayView = null;
+                overlay.innerHTML = '';
+                axisOverlayItems = [];
+                const add = function (text, cls, axis, world) {
+                    const el = document.createElement('span');
+                    el.className = 'axis-label ' + cls +
+                        (axis === 'x' ? ' axis-across' : ' axis-down');
+                    el.textContent = text;
+                    overlay.appendChild(el);
+                    axisOverlayItems.push({
+                        el: el, axis: axis, world: world,
+                        halfW: (el.offsetWidth || 0) / 2,
+                        halfH: (el.offsetHeight || 0) / 2
+                    });
+                };
+                orderedLayout.lanes.forEach(function (type, i) {
+                    if (!laneLive[i]) return;
+                    add(type, 'axis-lane', orderedLayout.laneAxis, orderedLayout.laneCentres[i]);
+                });
+                orderedLayout.bands.forEach(function (band, i) {
+                    if (!bandLive[i]) return;
+                    add(axisBandText(band), 'axis-band', orderedLayout.bandAxis, orderedLayout.bandAnchors[i]);
+                });
+            }
+            positionAxisOverlay(true);
+        }
+
+        function positionAxisOverlay(force) {
+            if (!network || !axisOverlayItems.length) return;
+            const graph = document.getElementById('graph');
+            if (!graph || typeof graph.getBoundingClientRect !== 'function') return;
+            const scale = network.getScale();
+            const centre = network.getViewPosition();
+            const rect = graph.getBoundingClientRect();
+            const signature = scale + '|' + centre.x + '|' + centre.y + '|' +
+                Math.round(rect.width) + 'x' + Math.round(rect.height);
+            if (!force && signature === axisOverlayView) return;
+            axisOverlayView = signature;
+
+            const legend = document.getElementById('legend');
+            let inset = 6;
+            if (legend && typeof getComputedStyle === 'function' &&
+                getComputedStyle(legend).display !== 'none' &&
+                typeof legend.getBoundingClientRect === 'function') {
+                const lr = legend.getBoundingClientRect();
+                if (lr.width) inset = Math.round(lr.right - rect.left) + 8;
+            }
+
+            const TOP_STRIP = 30;
+            const EDGE_SLACK = 26;
+            const lastEnd = { x: -Infinity, y: -Infinity };
+            axisOverlayItems.forEach(function (item) {
+                const dom = network.canvasToDOM(
+                    item.axis === 'x' ? { x: item.world, y: 0 } : { x: 0, y: item.world });
+                const el = item.el;
+                let at, half, lo, hi;
+                if (item.axis === 'x') {
+                    at = dom.x; half = item.halfW;
+                    lo = inset + half; hi = Math.max(lo, rect.width - 6 - half);
+                    if (at < inset - EDGE_SLACK || at > rect.width + EDGE_SLACK) {
+                        el.style.display = 'none';
+                        return;
+                    }
+                } else {
+                    at = dom.y; half = item.halfH;
+                    lo = TOP_STRIP + half; hi = Math.max(lo, rect.height - 6 - half);
+                    if (at < -EDGE_SLACK || at > rect.height + EDGE_SLACK) {
+                        el.style.display = 'none';
+                        return;
+                    }
+                }
+                const placed = clamp(at, lo, hi);
+                if (placed - half < lastEnd[item.axis] + 4) {
+                    el.style.display = 'none';
+                    return;
+                }
+                lastEnd[item.axis] = placed + half;
+                el.style.display = '';
+                if (item.axis === 'x') {
+                    el.style.left = Math.round(placed) + 'px';
+                    el.style.top = '6px';
+                } else {
+                    el.style.top = Math.round(placed) + 'px';
+                    el.style.left = inset + 'px';
+                }
+            });
+        }
+
+        // Crossing the narrow breakpoint re-lays the grid out in the other
+        // shape. Same function and same data, so the result matches a
+        // fresh load at that width.
+        function reflowOrderedLayoutForBreakpoint() {
+            if (!indexViewActive() || !orderedLayout) return;
+            if (!network || !nodesDataSet || !allNodes.length) return;
+            if (orderedLayout.transposed === isMobileLayout()) return;
+            if (!applyOrderedLayout(allNodes)) return;
+            nodesDataSet.update(allNodes.map(function (node) {
+                return {
+                    id: node.id,
+                    x: node.x,
+                    y: node.y,
+                    fixed: node.fixed,
+                    label: nodeDisplayLabel(node),
+                    widthConstraint: nodeWidthConstraint(node),
+                    size: nodeDisplaySize(node)
+                };
+            }));
+            fitOrderedLayout();
+            updateAxisOverlay();
+        }
+
         function buildIndexes() {
             nodeIndex = {};
             adjacency = {};
@@ -1991,14 +4138,32 @@
         function nodeMatchesSearch(node) {
             if (!searchTerm) return true;
             const d = node.data || {};
-            const haystack = [
+            const parts = [
                 node.label, node.id, d.description, d.title, d.label,
-                d.path, d.script, d.output_dir, node.status, node.entityType
-            ].join(' ').toLowerCase();
-            return haystack.indexOf(searchTerm) !== -1;
+                d.doc_ref, d.path, d.script, d.output_dir,
+                node.status, node.entityType
+            ];
+            if (renderMode === 'threads') {
+                const info = threadsInfo[node.id];
+                parts.push(readinessLabel(readinessOf(node)));
+                if (info) {
+                    if (info.openThread) parts.push(info.openThread.verdict, info.openThread.reason);
+                    if (info.fruit) parts.push(info.fruit.tier_name);
+                    info.blockers.forEach(function (b) { parts.push(b.label, b.key); });
+                    if (info.gates) parts.push(info.gates.label, info.gates.key);
+                }
+            }
+            return parts.join(' ').toLowerCase().indexOf(searchTerm) !== -1;
         }
 
         function nodeMatchesChips(node) {
+            // Threads swaps the status row for the readiness row. The type
+            // row is shared, so a blocker hub filters like any type.
+            if (renderMode === 'threads') {
+                if (activeReadiness[readinessOf(node)] === false) return false;
+                if (node.entityType && activeTypes[node.entityType] === false) return false;
+                return true;
+            }
             if (node.status && activeStatuses[node.status] === false) return false;
             if (node.entityType && activeTypes[node.entityType] === false) return false;
             return true;
@@ -2018,6 +4183,8 @@
 
         // The colour a node would take if it were still standing.
         function nodeLiveColour(node) {
+            // Threads recolours the same nodes by readiness, not status.
+            if (renderMode === 'threads') return readinessColour(readinessOf(node));
             if (colourMode === 'status' && node.status) return statusColour(node.status);
             return typeColour(node.entityType);
         }
@@ -2034,6 +4201,19 @@
             const trunc = desc.length > 180 ? desc.substring(0, 177) + '...' : desc;
             let html = '<b>' + esc(node.label) + '</b>';
             html += '<br>Type: ' + esc(node.entityType || 'n/a');
+            if (renderMode === 'threads') {
+                const rkey = readinessOf(node);
+                html += '<br>Readiness: ' + esc(readinessLabel(rkey).toUpperCase());
+                const info = threadsInfo[node.id];
+                if (info && info.blockers.length) {
+                    html += '<br>Blocked by: ' + esc(info.blockers.map(function (b) {
+                        return b.label || b.key;
+                    }).join(', '));
+                }
+                if (info && info.gates) {
+                    html += '<br>Gates ' + esc(gateCountOf(info.gates)) + ' claim(s)';
+                }
+            }
             if (node.status) html += '<br>Status: ' + esc(node.status.toUpperCase());
             if (d.phase) html += '<br>Phase: ' + esc(phaseLabel(d.phase));
             if (node.asserted !== null && node.asserted !== undefined) html += '<br>Asserted: ' + formatDate(node.asserted);
@@ -2060,15 +4240,20 @@
                 const retiredNow = nodeRetiredAtCursor(node, cursor);
                 const colour = nodeDisplayColour(node, retiredNow);
                 const border = retiredNow ? nodeLiveColour(node) : shade(colour, -0.22);
+                // In Threads, nodes the report says nothing about recede so
+                // the readiness classes carry the picture. Never hidden.
+                const dimmed = !retiredNow && renderMode === 'threads' &&
+                    readinessOf(node) === 'neutral';
 
                 nodeUpdates.push({
                     id: node.id,
-                    label: node.label,
+                    label: nodeDisplayLabel(node),
+                    widthConstraint: nodeWidthConstraint(node),
                     title: nodeTooltip(node),
                     shape: node.shape,
-                    size: node.size,
+                    size: nodeDisplaySize(node),
                     hidden: hidden,
-                    opacity: retiredNow ? RETIRED_OPACITY : 1,
+                    opacity: retiredNow ? RETIRED_OPACITY : (dimmed ? 0.5 : 1),
                     borderWidth: retiredNow ? 3 : 2,
                     shapeProperties: { borderDashes: retiredNow ? [4, 4] : false },
                     color: {
@@ -2077,7 +4262,7 @@
                         highlight: { background: shade(colour, 0.12), border: shade(border, -0.3) },
                         hover: { background: shade(colour, 0.08), border: shade(border, -0.3) }
                     },
-                    font: { size: node.nodeType === 'claim' ? 14 : 12, color: '#2c3e50' }
+                    font: nodeDisplayFont(node)
                 });
             });
 
@@ -2090,7 +4275,16 @@
             });
             edgesDataSet.update(edgeUpdates);
 
+            // After the hidden flags, never before. Whether an edge is
+            // quiet is a separate question from whether it is drawn.
+            applyEdgeEmphasis();
+
+            let shown = 0;
+            Object.keys(visible).forEach(function (id) { if (visible[id]) shown += 1; });
+            updateSearchStatus(shown);
+
             renderLegend();
+            updateAxisOverlay();
         }
 
         function setColourMode(mode) {
@@ -2173,7 +4367,11 @@
             thtml += '<button class="chip" id="chip-type-none" onclick="setAllTypeChips(false)">none</button>';
             typeBar.innerHTML = thtml;
 
-            updateFilterSummary();
+            // The arrival state of the type row: claims only on the
+            // evidence index, everything elsewhere. Done here so any later
+            // rebuild of the chips re-establishes it.
+            applyDefaultTypeSelection();
+            syncChipClasses();
         }
 
         function syncChipClasses() {
@@ -2190,6 +4388,7 @@
 
         function toggleStatusChip(status) {
             activeStatuses[status] = activeStatuses[status] === false;
+            releaseEntryPoint();
             focusedNodeIds = null;
             syncChipClasses();
             applyVisualState();
@@ -2197,6 +4396,7 @@
 
         function toggleTypeChip(type) {
             activeTypes[type] = activeTypes[type] === false;
+            releaseEntryPoint();
             focusedNodeIds = null;
             syncChipClasses();
             applyVisualState();
@@ -2216,15 +4416,289 @@
             applyVisualState();
         }
 
+        // =====================================================================
+        // Front matter: entry points.
+        //
+        // An index has a contents page. Each entry sets the whole state of
+        // the graph (type chips, status chips, focus set, timeline cursor)
+        // so the reader lands on a question instead of on a filter. None
+        // of them navigate away. Everything, Show All and Reset View undo
+        // them.
+        //
+        // The open entry comes from _data/threads.json. The changed entry
+        // comes from the corrects, retires and supersedes edges the graph
+        // already carries. The blocked entry uses both the report and the
+        // blocks and blocked-by edges, so it survives a missing report.
+        // Any entry with nothing behind it is hidden.
+        // =====================================================================
+        const ENTRY_SET_KEYS = ['open', 'changed', 'blocked'];
+
+        // Read once per page for the front matter only, into a global that
+        // is separate from the Threads mode overlay. A missing file warns
+        // once and costs the dependent entry points. It never errors.
+        async function loadIndexOverlay() {
+            if (indexOverlayTried) return indexOverlay;
+            indexOverlayTried = true;
+            try {
+                const response = await fetch('_data/threads.json');
+                if (!response.ok) throw new Error(response.status + ' ' + response.statusText);
+                const payload = await response.json();
+                if (!payload || typeof payload !== 'object') throw new Error('not a JSON object');
+                indexOverlay = payload;
+            } catch (error) {
+                console.warn('Front matter: no usable _data/threads.json (' + error.message +
+                    ') — hiding the entry points that depend on it.');
+                indexOverlay = null;
+            }
+            return indexOverlay;
+        }
+
+        function setEntryChipVisible(id, visible) {
+            const el = document.getElementById(id);
+            if (el) el.classList.toggle('mode-hidden', !visible);
+        }
+
+        // A manual narrowing supersedes the entry point that produced the
+        // current view, including the claims and questions entries, which
+        // set the type row. Everything is the neutral state and has
+        // nothing to release.
+        function releaseEntryPoint() {
+            if (activeEntryPoint === 'everything') return;
+            activeEntryPoint = 'everything';
+            syncEntryChipClasses();
+        }
+
+        function syncEntryChipClasses() {
+            const ids = ['entry-claims', 'entry-questions', 'entry-open',
+                         'entry-changed', 'entry-blocked', 'entry-everything'];
+            ids.forEach(function (id) {
+                const el = document.getElementById(id);
+                if (el) el.classList.toggle('entry-active', id === 'entry-' + activeEntryPoint);
+            });
+        }
+
+        function buildEntryPoints() {
+            entryPointIds = {};
+
+            const changed = {};
+            allEdges.forEach(function (edge) {
+                if (CHANGED_EDGE_TYPES.indexOf(edge.relType) === -1) return;
+                if (nodeIndex[edge.from]) changed[edge.from] = true;
+                if (nodeIndex[edge.to]) changed[edge.to] = true;
+            });
+            entryPointIds.changed = Object.keys(changed).length ? changed : null;
+
+            const report = indexOverlay || {};
+
+            const open = {};
+            asArray(report.open_threads).concat(asArray(report.threads))
+                .forEach(function (thread) {
+                    const claimId = refIdOf(thread);
+                    if (claimId && nodeIndex[claimId]) open[claimId] = true;
+                });
+            entryPointIds.open = Object.keys(open).length ? open : null;
+
+            // Blocked means the gated claims and the blockers gating them,
+            // so the fan-out is visible rather than implied.
+            const blocked = {};
+            asArray(report.blockers).forEach(function (blocker) {
+                if (!blocker || !(blocker.key || blocker.id)) return;
+                const own = blockerNodeId(blocker, nodeIndex);
+                if (nodeIndex[own]) blocked[own] = true;
+                let gates = blocker.gates;
+                if (gates === undefined || gates === null) {
+                    gates = blocker.claims || blocker.gated || [];
+                }
+                asArray(gates).forEach(function (gate) {
+                    const claimId = refIdOf(gate);
+                    if (claimId && nodeIndex[claimId]) blocked[claimId] = true;
+                });
+            });
+            allEdges.forEach(function (edge) {
+                if (GATE_EDGE_TYPES.indexOf(edge.relType) === -1) return;
+                if (nodeIndex[edge.from]) blocked[edge.from] = true;
+                if (nodeIndex[edge.to]) blocked[edge.to] = true;
+            });
+            entryPointIds.blocked = Object.keys(blocked).length ? blocked : null;
+
+            const hasQuestions = allNodes.some(function (n) { return n.entityType === 'question'; });
+            setEntryChipVisible('entry-questions', hasQuestions);
+            setEntryChipVisible('entry-open', !!entryPointIds.open);
+            setEntryChipVisible('entry-changed', !!entryPointIds.changed);
+            setEntryChipVisible('entry-blocked', !!entryPointIds.blocked);
+            syncEntryChipClasses();
+        }
+
+        function claimTypesAvailable() {
+            return ORDERED_CLAIM_TYPES.filter(function (t) {
+                return activeTypes[t] !== undefined;
+            });
+        }
+
+        // The claims-only default belongs to the index on the evidence
+        // graph. The network view is the whole graph, and Threads opens
+        // on everything it has. exploreMode is read rather than the
+        // standing preference, because what matters is the view actually
+        // being built.
+        function indexDefaultsToClaims() {
+            return !exploreMode && renderMode === 'evidence' &&
+                currentGraphKey === 'evidence' && claimTypesAvailable().length > 0;
+        }
+
+        function applyClaimsOnlyTypes() {
+            Object.keys(activeTypes).forEach(function (type) {
+                activeTypes[type] = ORDERED_CLAIM_TYPES.indexOf(type) !== -1;
+            });
+        }
+
+        function applyDefaultTypeSelection() {
+            if (indexDefaultsToClaims()) {
+                applyClaimsOnlyTypes();
+                activeEntryPoint = 'claims';
+            } else {
+                Object.keys(activeTypes).forEach(function (type) { activeTypes[type] = true; });
+                activeEntryPoint = 'everything';
+            }
+            syncEntryChipClasses();
+        }
+
+        function applyEntryPoint(key) {
+            if (!activeTypes || !Object.keys(activeTypes).length) return;
+            // Refuse before anything is mutated, so a hidden entry invoked
+            // by script cannot half-reset the view.
+            if (ENTRY_SET_KEYS.indexOf(key) !== -1 && !entryPointIds[key]) {
+                showToast('Nothing recorded for that entry point');
+                return;
+            }
+
+            focusedNodeIds = null;
+            searchTerm = '';
+            const searchEl = document.getElementById('search');
+            if (searchEl) searchEl.value = '';
+            stopTimelinePlay();
+
+            // An entry point is a statement about now, so it opens at the
+            // present end of the timeline.
+            timelineValue = timelineDays;
+            const slider = document.getElementById('timeline');
+            if (slider) slider.value = String(timelineValue);
+            updateTimelineReadout();
+
+            Object.keys(activeStatuses).forEach(function (s) { activeStatuses[s] = true; });
+            Object.keys(activeReadiness).forEach(function (k) { activeReadiness[k] = true; });
+
+            if (key === 'questions') {
+                Object.keys(activeTypes).forEach(function (t) { activeTypes[t] = (t === 'question'); });
+            } else if (ENTRY_SET_KEYS.indexOf(key) !== -1) {
+                const set = entryPointIds[key];
+                Object.keys(activeTypes).forEach(function (t) { activeTypes[t] = true; });
+                focusedNodeIds = Object.assign({}, set);
+            } else if (key === 'everything') {
+                Object.keys(activeTypes).forEach(function (t) { activeTypes[t] = true; });
+            } else {
+                key = 'claims';
+                if (claimTypesAvailable().length) {
+                    applyClaimsOnlyTypes();
+                } else {
+                    Object.keys(activeTypes).forEach(function (t) { activeTypes[t] = true; });
+                }
+            }
+
+            activeEntryPoint = key;
+            syncChipClasses();
+            syncReadinessChipClasses();
+            syncEntryChipClasses();
+            applyVisualState();
+            if (indexViewActive()) fitOrderedLayout();
+            else if (network) network.fit({ animation: true });
+        }
+
+        const ENTRY_LABELS = {
+            claims: 'the claims',
+            questions: 'the open questions',
+            open: 'open threads',
+            changed: 'claims the record has revised',
+            blocked: 'blocked claims and their blockers',
+            everything: 'everything'
+        };
+
+        // The line under the search box. An index says how big it is, how
+        // much of it is on screen, which entry produced the current view,
+        // and which of the two readings is showing.
+        function updateSearchStatus(visibleCount) {
+            const el = document.getElementById('search-status');
+            if (!el) return;
+            const total = allNodes.length;
+            const shown = (visibleCount === undefined)
+                ? (nodesDataSet
+                    ? nodesDataSet.get().filter(function (n) { return n.hidden !== true; }).length
+                    : 0)
+                : visibleCount;
+            let text;
+            if (searchTerm) {
+                text = shown + ' of ' + total + ' match "' + searchTerm +
+                    '" — label, id or description';
+            } else {
+                text = shown + ' of ' + total + ' nodes — ' +
+                    (ENTRY_LABELS[activeEntryPoint] || 'everything');
+            }
+            if (orderedLayoutActive) {
+                text += exploreMode
+                    ? ' · network view: physics on'
+                    : ' · index view: type across, date down';
+            }
+            el.textContent = text;
+        }
+
+        // How to read whichever view is showing. Kept to legend-note
+        // markup and placed last in the legend.
+        function orderedLayoutLegendHtml() {
+            if (!orderedLayoutActive || !orderedLayout) return '';
+            if (exploreMode) {
+                return '<div class="legend-section"><h4>Network view</h4>' +
+                    '<div class="legend-note">Force-directed: position is what the solver ' +
+                    'settled on, not a statement about the data. Drag anything; it stays ' +
+                    'where you put it until physics is disturbed again.</div>' +
+                    '<div class="legend-note">Switch to <b>Index</b> for the same nodes ' +
+                    'ordered by type and assertion date, computed from the data and ' +
+                    'identical on every load.</div></div>';
+            }
+            const lanes = orderedLayout.lanes.join(' · ');
+            const dated = orderedLayout.bands.filter(function (b) { return b !== ''; });
+            const acrossLabel = orderedLayout.transposed ? 'Down' : 'Across';
+            const downLabel = orderedLayout.transposed ? 'Across' : 'Down';
+            let html = '<div class="legend-section"><h4>Arrangement</h4>' +
+                '<div class="legend-note"><b>' + acrossLabel + ':</b> entity type — ' +
+                esc(lanes) + '.</div>' +
+                '<div class="legend-note"><b>' + downLabel + ':</b> the date the claim was asserted' +
+                (dated.length
+                    ? ', ' + esc(formatDate(Number(dated[0]))) + ' first through ' +
+                      esc(formatDate(Number(dated[dated.length - 1]))) + ' last'
+                    : '') +
+                (orderedLayout.bands.indexOf('') === -1 ? '' : '; undated last') + '.</div>' +
+                '<div class="legend-note">The layout is computed from the data, not settled by ' +
+                'physics: identical on every load, and nothing moves under you. ' +
+                'Switch to <b>Network</b> to release it into physics.</div></div>';
+            return html;
+        }
+
         // Legacy-compatible filter entry point: filterNodes('all') or a type name.
         function filterNodes(type) {
             focusedNodeIds = null;
             if (!type || type === 'all') {
-                setAllStatusChips(true);
+                if (renderMode === 'threads') {
+                    Object.keys(activeReadiness).forEach(function (k) { activeReadiness[k] = true; });
+                    syncReadinessChipClasses();
+                } else {
+                    setAllStatusChips(true);
+                }
                 Object.keys(activeTypes).forEach(function (t) { activeTypes[t] = true; });
+                activeEntryPoint = 'everything';
             } else {
                 Object.keys(activeTypes).forEach(function (t) { activeTypes[t] = (t === type); });
+                activeEntryPoint = (type === 'question') ? 'questions' : 'everything';
             }
+            syncEntryChipClasses();
             syncChipClasses();
             applyVisualState();
             if (network) network.fit({ animation: true });
@@ -2235,7 +4709,14 @@
         // =====================================================================
         function renderLegend() {
             const legend = document.getElementById('legend');
+            // The ranked list tracks the legend: same data, same refresh.
+            renderFruitPanel();
             if (!legend) return;
+
+            if (renderMode === 'threads') {
+                renderThreadsLegend(legend);
+                return;
+            }
 
             const present = collectPresentValues();
             let html = '';
@@ -2283,7 +4764,13 @@
                 '; border:2px solid ' + esc(statusColour('refuted')) + '; opacity:0.6"></span>' +
                 '<span>retired as of the cursor (rim keeps its status colour)</span></div></div>';
 
+            html += orderedLayoutLegendHtml();
+
             legend.innerHTML = html;
+            // In the ordered index the legend gives back width, which is
+            // what leaves fitOrderedLayout() room to shift the grid clear
+            // of it. The two are a pair.
+            legend.classList.toggle('legend-index', indexViewActive());
         }
 
         // =====================================================================
@@ -2326,9 +4813,25 @@
         }
 
         function setupTimeline(entities) {
-            const bounds = collectTimelineBounds(entities);
             const slider = document.getElementById('timeline');
             const bar = document.getElementById('timeline-bar');
+
+            // Threads has no date axis. Readiness describes the tree as it
+            // stands now, so the scrubber is neutralised and cursorTime()
+            // never hides anything.
+            if (renderMode === 'threads') {
+                stopTimelinePlay();
+                timelineMin = null;
+                timelineMax = null;
+                timelineDays = 0;
+                timelineValue = 0;
+                if (slider) { slider.min = '0'; slider.max = '0'; slider.value = '0'; }
+                if (bar) bar.classList.add('disabled');
+                updateTimelineReadout();
+                return;
+            }
+
+            const bounds = collectTimelineBounds(entities);
 
             timelineMin = bounds.min;
             timelineMax = bounds.max;
@@ -2464,25 +4967,37 @@
         // vis-network empties its container element when it builds its canvas,
         // which takes the absolutely-positioned #legend overlay with it. Hold a
         // reference before construction and re-attach afterwards.
-        function detachLegend() {
-            let el = document.getElementById('legend');
-            if (!el) {
-                el = document.createElement('div');
-                el.id = 'legend';
-            }
-            if (el.parentNode) el.parentNode.removeChild(el);
-            return el;
+        // Every overlay that lives inside #graph. Constructing a network
+        // clears the container, and some builds clear it again on
+        // destroy(), so all of them are held aside and put back.
+        const GRAPH_OVERLAY_IDS = ['axis-overlay', 'legend', 'fruit-panel', 'view-float'];
+
+        function detachGraphOverlays() {
+            return GRAPH_OVERLAY_IDS.map(function (id) {
+                let el = document.getElementById(id);
+                if (!el) {
+                    el = document.createElement('div');
+                    el.id = id;
+                    if (id === 'fruit-panel' || id === 'view-float') {
+                        el.className = 'mode-hidden';
+                    }
+                }
+                if (el.parentNode) el.parentNode.removeChild(el);
+                return el;
+            });
         }
 
-        function attachLegend(container, legendEl) {
-            if (!container || !legendEl) return;
-            if (!document.getElementById('legend')) container.appendChild(legendEl);
+        function attachGraphOverlays(container, overlays) {
+            if (!container || !overlays) return;
+            overlays.forEach(function (el) {
+                if (el && !document.getElementById(el.id)) container.appendChild(el);
+            });
         }
 
         function initNetwork() {
             const container = document.getElementById('graph');
             const data = { nodes: nodesDataSet, edges: edgesDataSet };
-            const legendEl = detachLegend();
+            const overlays = detachGraphOverlays();
 
             const options = {
                 physics: buildPhysicsOptions(),
@@ -2518,7 +5033,7 @@
             }
 
             network = new vis.Network(container, data, options);
-            attachLegend(container, legendEl);
+            attachGraphOverlays(container, overlays);
 
             network.on('click', function (params) {
                 if (params.nodes.length > 0) {
@@ -2533,6 +5048,26 @@
                 if (params.nodes.length > 0) {
                     focusOnNode(params.nodes[0]);
                 }
+            });
+
+            // Hover is the desktop gesture and selection is the touch one.
+            // Both mean this node and what it is attached to, which is
+            // what brings quiet index edges back to full strength.
+            network.on('hoverNode', function (params) { setEdgeFocus(params.node); });
+            network.on('blurNode', function () {
+                let selected = [];
+                try { selected = network.getSelectedNodes() || []; } catch (e) { /* older vis builds */ }
+                setEdgeFocus(selected.length ? selected[0] : null);
+            });
+            network.on('selectNode', function (params) {
+                setEdgeFocus((params.nodes && params.nodes[0]) || null);
+            });
+            network.on('deselectNode', function () { setEdgeFocus(null); });
+
+            // The axis headings live in screen space, so they are placed
+            // again whenever the camera moves.
+            network.on('afterDrawing', function () {
+                positionAxisOverlay(false);
             });
 
             network.on('oncontext', function (params) {
@@ -2681,6 +5216,10 @@
 
             html += renderField('ID', '<code style="font-size:12px;">' + esc(node.id) + '</code>');
 
+            // Threads puts readiness and the report reasoning above the
+            // epistemic record, not instead of it.
+            if (renderMode === 'threads') html += renderThreadsDetail(node);
+
             if (d.description) html += renderField('Description', esc(d.description));
             if (d.phase) html += renderField('Phase', esc(phaseLabel(d.phase)));
 
@@ -2767,14 +5306,24 @@
             searchTerm = '';
             const searchEl = document.getElementById('search');
             if (searchEl) searchEl.value = '';
-            setAllStatusChips(true);
-            setAllTypeChips(true);
+            if (renderMode === 'threads') {
+                setAllReadinessChips(true);
+                setAllTypeChips(true);
+            } else {
+                setAllStatusChips(true);
+                setAllTypeChips(true);
+            }
+            // Reset View resets the view the reader is in. It does not
+            // change which view that is, and it does not store one.
+            applyDefaultTypeSelection();
+            syncChipClasses();
             stopTimelinePlay();
             setTimelineValue(timelineDays);
             navigationHistory = [];
             updateBreadcrumb();
             applyVisualState();
-            if (network) network.fit({ animation: true });
+            if (indexViewActive()) fitOrderedLayout();
+            else if (network) network.fit({ animation: true });
         }
 
         function updateBreadcrumb() {
@@ -2975,6 +5524,24 @@
             loadMarkdownDoc(path, anchor, tab);
         }
 
+        // Everything this panel renders is a markdown file cited by a
+        // doc_ref in the graph. That trust is stated, not assumed away:
+        // before parsed HTML is injected, script elements and inline
+        // event handler attributes are removed, so a cited file cannot
+        // turn into script execution. Inline HTML is otherwise left
+        // alone, because project documents use it.
+        function stripActiveMarkup(html) {
+            const holder = document.createElement('div');
+            holder.innerHTML = html;
+            holder.querySelectorAll('script').forEach(function (el) { el.remove(); });
+            holder.querySelectorAll('*').forEach(function (el) {
+                Array.prototype.slice.call(el.attributes).forEach(function (attr) {
+                    if (/^on/i.test(attr.name)) el.removeAttribute(attr.name);
+                });
+            });
+            return holder.innerHTML;
+        }
+
         async function loadMarkdownDoc(path, anchor, activeTab) {
             const content = document.getElementById('markdown-content');
             const tabs = document.getElementById('markdown-tabs');
@@ -2996,7 +5563,7 @@
                 }
                 const markdown = await response.text();
                 content.innerHTML = (typeof marked !== 'undefined' && marked.parse)
-                    ? marked.parse(markdown)
+                    ? stripActiveMarkup(marked.parse(markdown))
                     : '<pre>' + esc(markdown) + '</pre>';
 
                 // marked does not always emit heading ids - add them, then jump.
@@ -3044,6 +5611,10 @@
             const loading = document.getElementById('loading');
             loading.classList.remove('hidden');
             loading.textContent = 'Reloading evidence graph...';
+            // Refresh Data refreshes the front matter too, or a
+            // regenerated threads.json would not reach the entry points
+            // until the page itself was reloaded.
+            indexOverlayTried = false;
             try {
                 await loadAndInitialize();
                 showToast('Data reloaded');
@@ -3056,6 +5627,28 @@
         async function loadAndInitialize() {
             entitiesData = await loadEntities();
             await loadVisualConfig();
+            // Read once, for the front matter only. Never assigned to
+            // threadsReport, which belongs to Threads mode.
+            await loadIndexOverlay();
+
+            // Every load arrives in its own arrival state. Nothing about
+            // the previous render survives, which is what stops a layout,
+            // a gate style or a hub node leaking across a view switch.
+            exploreMode = false;
+            orderedLayoutActive = false;
+            orderedLayout = null;
+            edgeFocusNodeId = null;
+            edgeEmphasisSignature = null;
+            edgeWeightSignature = null;
+            // Threads sets no layout override of its own. It renders with
+            // the same ordered arrival as evidence, so the signature below
+            // stays stable and the live network is reused, not rebuilt.
+            layoutOverride = null;
+
+            const select = document.getElementById('graph-select');
+            if (select && select.value !== currentGraphKey) select.value = currentGraphKey;
+
+            renderMode = (currentGraphKey === 'threads') ? 'threads' : 'evidence';
 
             const metadata = (entitiesData && entitiesData.metadata) || {};
             phases = Array.isArray(metadata.phases) ? metadata.phases.slice() : [];
@@ -3065,30 +5658,73 @@
                 return ta - tb;
             });
 
-            const titleEl = document.getElementById('graph-title');
-            if (titleEl && metadata.title) titleEl.textContent = metadata.title;
-            if (metadata.title) document.title = metadata.title;
-
             allNodes = createNodes(entitiesData);
+
+            if (renderMode === 'threads') {
+                threadsReport = await loadThreadsReport();
+                const known = {};
+                allNodes.forEach(function (n) { known[n.id] = true; });
+                buildThreadsModel(threadsReport, known);
+                // Hub nodes exist before buildIndexes(), or createEdges()
+                // would drop their gate edges as dangling.
+                allNodes = allNodes.concat(createThreadsHubNodes());
+            } else {
+                clearThreadsState();
+            }
+
             buildIndexes();
             allEdges = createEdges(entitiesData);
+
+            if (renderMode === 'threads') {
+                allEdges = allEdges.concat(createThreadsHubEdges());
+                styleThreadsGateEdges(allEdges);
+            }
+
             buildAdjacency();
 
+            orderedLayoutActive = applyOrderedLayout(allNodes);
+            // The standing preference is consulted here and nowhere else
+            // in the load path. The grid is computed either way, so the
+            // switch can restore it exactly.
+            exploreMode = orderedLayoutActive && readStoredView() === VIEW_NETWORK;
+
             buildChips();
+            if (renderMode === 'threads') buildReadinessChips();
+            buildEntryPoints();
+            applyModeVisibility();
             updateBreadcrumb();
             setupTimeline(entitiesData);
 
+            const threadsTitle = ((threadsReport || {}).metadata || {}).title;
+            const heading = (renderMode === 'threads' && threadsTitle)
+                ? threadsTitle
+                : (metadata.title || 'Evidence Graph');
+            const titleEl = document.getElementById('graph-title');
+            if (titleEl) titleEl.textContent = heading;
+            document.title = heading;
+
             const visNodes = allNodes.map(function (node) {
-                return {
+                const record = {
                     id: node.id,
-                    label: node.label,
+                    label: nodeDisplayLabel(node),
+                    widthConstraint: nodeWidthConstraint(node),
                     title: nodeTooltip(node),
                     shape: node.shape,
-                    size: node.size,
+                    size: nodeDisplaySize(node),
                     borderWidth: 2,
-                    font: { size: node.nodeType === 'claim' ? 14 : 12, color: '#2c3e50' },
+                    font: nodeDisplayFont(node),
                     color: { background: nodeDisplayColour(node, false) }
                 };
+                if (exploreMode) {
+                    // The network view arrives with no coordinate at all,
+                    // not with the grid coordinates released.
+                    record.fixed = false;
+                } else {
+                    if (node.x !== undefined) record.x = node.x;
+                    if (node.y !== undefined) record.y = node.y;
+                    if (node.fixed !== undefined) record.fixed = node.fixed;
+                }
+                return record;
             });
 
             nodesDataSet = new vis.DataSet(visNodes);
@@ -3104,14 +5740,11 @@
 
             const layoutSignature = JSON.stringify(layoutOverride);
             if (network !== null && layoutSignature !== networkLayoutSignature) {
-                // Some vis builds clear the whole container on destroy(), which
-                // would take the legend overlay with it - hold a reference and
-                // put it back afterwards.
                 const graphEl = document.getElementById('graph');
-                const legendEl = detachLegend();
+                const overlays = detachGraphOverlays();
                 try { network.destroy(); } catch (e) { console.warn('network.destroy() failed:', e.message); }
                 network = null;
-                attachLegend(graphEl, legendEl);
+                attachGraphOverlays(graphEl, overlays);
             }
             networkLayoutSignature = layoutSignature;
 
@@ -3121,13 +5754,38 @@
                 network.setData({ nodes: nodesDataSet, edges: edgesDataSet });
             }
 
+            applyEdgeWeight();
             applyVisualState();
+            updateViewSwitch();
+
+            // The index arrival is settled the instant it is drawn, so it
+            // is framed and the loading overlay drops without waiting for
+            // a stabilisation that has nothing to do.
+            if (indexViewActive() && network) {
+                setTimeout(function () {
+                    if (!network) return;
+                    fitOrderedLayout();
+                    updateAxisOverlay();
+                    reportOrderedLegibility();
+                    reportNarrowArrowWeight();
+                    const el = document.getElementById('loading');
+                    if (el) el.classList.add('hidden');
+                }, 180);
+            }
 
             console.log('Evidence graph loaded: ' +
                 (entitiesData.claims || []).length + ' claims, ' +
                 (entitiesData.runs || []).length + ' runs, ' +
                 (entitiesData.sources || []).length + ' sources, ' +
                 allEdges.length + ' relationships.');
+            if (renderMode === 'threads') {
+                const counts = readinessCounts();
+                console.log('Threads overlay: ' + (threadsReport
+                    ? threadsFruit.length + ' ranked threads, ' + threadsBlockers.length +
+                      ' blockers (' + threadsHubs.length + ' synthesised as hubs), readiness ' +
+                      READINESS_ORDER.map(function (k) { return k + '=' + counts[k]; }).join(' ')
+                    : 'unavailable — every node neutral'));
+            }
         }
 
         window.addEventListener('load', async function () {
@@ -3160,11 +5818,27 @@
             secondary.addEventListener('change', dismiss);
         })();
 
-        // Search: matches labels, descriptions and ids.
+        // Search matches labels, ids, descriptions and paths. Searching is
+        // a lookup over the whole index, so it supersedes any entry point
+        // that had narrowed the view, and says so under the search box.
         document.getElementById('search').addEventListener('input', function (e) {
             searchTerm = e.target.value.trim().toLowerCase();
+            releaseEntryPoint();
             focusedNodeIds = null;
             applyVisualState();
+            frameNarrowSearch();
+        });
+
+        window.addEventListener('resize', function () {
+            // The ranked list lives in its own panel on wide screens and
+            // inside the legend disclosure on narrow ones.
+            if (renderMode === 'threads') renderLegend();
+            reflowOrderedLayoutForBreakpoint();
+            // Edge weight follows the breakpoint. Its signature makes a
+            // resize that does not cross it free.
+            applyEdgeWeight();
+            positionAxisOverlay(true);
+            if (!isMobileLayout()) closeMobilePanels();
         });
 
         // Keyboard: escape backs out of the mobile overlays (and then the

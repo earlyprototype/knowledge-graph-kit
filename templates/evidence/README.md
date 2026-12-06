@@ -26,7 +26,7 @@ The four are not interchangeable, and the boundary that matters most in practice
 
 | Type | Asserts something? | Answer expected from | Typical status |
 |---|---|---|---|
-| `hypothesis` | Yes - a testable proposition | a run that tests it | `untested` -> `supported` / `refuted` / ... |
+| `hypothesis` | Yes - a testable proposition | a run that tests it | `untested`, then `supported`, `refuted`, and so on |
 | `finding` | Yes - a result already in hand | already answered | `supported`, `qualified`, `corrected` |
 | `concept` | No - it is vocabulary | nothing; it is not a question | `open` (i.e. no epistemic status) |
 | `question` | No - it *asks* | new work, named by `blocks` / `blocked-by` | `open` while it stands |
@@ -42,15 +42,15 @@ leaves it open in the `description`. A question node you invented is worse than 
 question node: it makes fabricated work look like recorded work.
 
 **Fields:**
-- `id`: Unique identifier, kebab-case (e.g. `f9-divine-period-2`, `h-fingerprint`, `concept-limit-cycle`, `q-gate-cadence`)
-- `label`: Short display name (e.g. `F9: Divine is a period-2 limit cycle`)
+- `id`: Unique identifier, kebab-case (e.g. `f9-signal-period-2`, `h-fingerprint`, `concept-limit-cycle`, `q-gate-cadence`)
+- `label`: Short display name (e.g. `F9: The reference signal is a period-2 limit cycle`)
 - `type`: hypothesis | finding | concept | question
 - `status`: Where the claim stands now (see below)
 - `description`: 1-3 sentences of plain prose
 - `phase`: Phase id from `metadata.phases` (e.g. `phase-5`)
 - `asserted`: ISO date the claim was first made - optional but strongly preferred
 - `retired`: ISO date the claim stopped standing, or `null`
-- `doc_ref`: Repo-relative path + anchor (e.g. `docs/FINDINGS.md#f9-divine-period-2`)
+- `doc_ref`: Repo-relative path + anchor (e.g. `docs/FINDINGS.md#f9-signal-period-2`)
 - `evidence`: Array of run ids bearing on the claim
 
 ### Runs (Contributors)
@@ -59,7 +59,7 @@ The experiments and models that generate evidence.
 **Types:** `run` | `model` | `null-model`
 
 **Fields:**
-- `id`: Unique identifier (e.g. `run-05-gated-resweep`, `model-gpt2-small`)
+- `id`: Unique identifier (e.g. `run-05-gated-resweep`, `model-small-a`)
 - `label`: Display name
 - `type`: run | model | null-model
 - `description`: What the run did / what the model is
@@ -95,7 +95,7 @@ use these exact hex values everywhere (they are also in `config.yaml` under
 | `refuted`       | `#B3423F` | A run showed it to be false. The claim stays in the graph.            |
 | `not-supported` | `#8F5A57` | Null result - evidence failed to back it, without contradicting it.   |
 | `qualified`     | `#B9812F` | True, but only under conditions the original statement did not carry. |
-| `retired`       | `#8A8F94` | No longer in play - question dissolved, or scope moved on.            |
+| `retired`       | `#8A8F94` | No longer in play - question closed, or scope moved on.            |
 | `corrected`     | `#5B7DB1` | The claim was wrong in detail and has been restated correctly.        |
 | `open`          | `#6B4C8A` | Being actively worked; evidence exists but is not decisive.           |
 | `untested`      | `#9AA3A8` | Stated, never yet put to a run.                                       |
@@ -166,8 +166,8 @@ They say *where it came from*, not *whether it is true*.
 
 | Edge         | Direction                  | Use for                                                       |
 |--------------|----------------------------|---------------------------------------------------------------|
-| `blocks`     | blocker -> gated thing     | "no cross-model coherence claim until a matched null exists"  |
-| `blocked-by` | gated thing -> blocker     | "the other 33 prompts remain blocked on the prompt library"   |
+| `blocks`     | blocker to gated thing     | "no cross-model coherence claim until a matched null exists"  |
+| `blocked-by` | gated thing to blocker     | "the other 33 prompts remain blocked on the prompt library"   |
 
 These two are the same relation read from opposite ends. Draw **one** edge per pair,
 in whichever direction the source states it, and quote the source in the description -
@@ -266,16 +266,16 @@ gm.add_entity('sources', {
 })
 
 gm.add_entity('primary', {
-    'id': 'f9-divine-period-2',
-    'label': 'F9: Divine is a period-2 limit cycle',
+    'id': 'f9-signal-period-2',
+    'label': 'F9: The reference signal is a period-2 limit cycle',
     'type': 'finding',
     'status': 'supported',
-    'description': 'The "divine" attractor is not a fixed point; it alternates '
+    'description': 'The "reference" attractor is not a fixed point; it alternates '
                    'between two states with period 2.',
     'phase': 'phase-5',
     'asserted': '2026-06-14',
     'retired': None,
-    'doc_ref': 'docs/FINDINGS.md#f9-divine-period-2',
+    'doc_ref': 'docs/FINDINGS.md#f9-signal-period-2',
     'evidence': ['run-05-gated-resweep']
 })
 ```
@@ -286,14 +286,14 @@ gm.add_relationship('run-05-gated-resweep', 'h-fingerprint', 'tests',
     'Run 05 sweeps all 5 models over the same prompt set to see whether '
     'each model lands on a consistent attractor.')
 
-gm.add_relationship('f9-divine-period-2', 'h-fingerprint', 'qualifies',
+gm.add_relationship('f9-signal-period-2', 'h-fingerprint', 'qualifies',
     'The fingerprint is stable, but it is a 2-cycle rather than a fixed point, '
     'so "signature attractor" needs restating as "signature orbit".')
 
-gm.add_relationship('f9-divine-period-2', 'run-05-gated-resweep', 'produced-by',
+gm.add_relationship('f9-signal-period-2', 'run-05-gated-resweep', 'produced-by',
     'F9 was read off the gated re-sweep convergence traces.')
 
-gm.add_relationship('f9-divine-period-2', 'art-convergence-matrix-small', 'evidenced-by',
+gm.add_relationship('f9-signal-period-2', 'art-convergence-matrix-small', 'evidenced-by',
     'The period-2 alternation is visible in the small-model convergence matrix.')
 
 gm.update_entity('primary', 'h-fingerprint', {'status': 'qualified'})
@@ -308,11 +308,11 @@ live only in a sentence inside a finding's `description`, where nothing can find
 ```python
 gm.add_entity('primary', {
     'id': 'q-other-33-prompts',
-    'label': 'Q: Do the other 33 Divine prompts share the flip axis?',
+    'label': 'Q: Do the other 33 reference prompts share the flip axis?',
     'type': 'question',
     'status': 'open',
     'description': 'FINDINGS F10 leaves this open in as many words: "Open: whether '
-                   'all 34 Divine prompts share this flip axis (blocked on the '
+                   'all 34 reference signal prompts share this flip axis (blocked on the '
                    'prompt-library restoration, issue #9)."',
     'phase': 'phase-5',
     'asserted': '2026-07-19',
@@ -343,7 +343,7 @@ When the question is answered, do not edit the question's text. Add the finding,
 answered it.
 
 Note the pattern: the finding **qualifies** the hypothesis, and the hypothesis'
-`status` moves `untested -> qualified`. The edge records the event; the status records
+`status` moves `untested` to `qualified`. The edge records the event; the status records
 the current state. Both are needed - the edge alone cannot be read at a glance, and
 the status alone loses the history.
 
@@ -360,10 +360,59 @@ python start_server.py
 
 #### Viewer controls
 
-On a wide screen everything is on the surface: search, the *Colour by* selector,
-*Show All* / *Reset View* / *Refresh Data* / *Chat with AI*, the status and type
-chip rows, the breadcrumb, the legend over the canvas, and the timeline scrubber
-pinned to the bottom.
+The viewer opens as an ordered index, not as a physics cloud. Every node is
+placed by a pure function of the data and pinned, so two loads put every node
+on the same coordinates and nothing moves while you read. Entity type runs
+across the canvas in lanes. Assertion date runs down it in bands, earliest at
+the top and undated last. Inside one type and date cell, nodes are sorted by
+id. Lane and date headings sit over the canvas, and the legend carries an
+Arrangement note that says the same thing in words. On arrival the index shows
+the four claim types. Runs, models, documents, artefacts and prior work are
+one chip click away.
+
+The Layout group in the chip bar switches between the two readings of the same
+graph. Index is the ordered grid. Network is the force-directed view with
+physics running and nothing pinned. The Explore button does the same job as
+the Network chip, and its label becomes Back to the index while physics is
+running. Going back recomputes the grid from the data, so the exact same
+coordinates return. Switching between the Evidence and Threads views restores
+the same arrangement as well, because Threads uses the same ordered arrival
+and sets no layout of its own.
+
+Search is the largest control on the page. It matches labels, ids, description
+text and paths, including doc_ref values. The line under the search box always
+says how much of the graph is on screen, in the form X of Y nodes, and names
+the entry point or search term that produced the current view.
+
+The Index chip row is the contents page. Each entry sets the whole state of
+the graph, including chips, focus and the timeline cursor, and opens at the
+present end of the timeline.
+
+| Chip | What it shows |
+|---|---|
+| by claim | The arrival state: the four claim types, all statuses |
+| by question | Question nodes only |
+| what's open | Open threads listed in `_data/threads.json` |
+| what changed | Both ends of every `corrects`, `retires` and `supersedes` edge |
+| what's blocked | Blocked claims and the blockers gating them |
+| everything | Every node, every chip on |
+
+The open entry reads `_data/threads.json`. The changed entry reads edges the
+graph already carries. The blocked entry uses both the report file and any
+`blocks` or `blocked-by` edges, so it still works when the report file is
+missing. An entry with nothing behind it is hidden. A manual chip click or a
+search replaces the entry point that set the view, and the line under the
+search box says so.
+
+The timeline scrubber sits in the chip bar with the other filters. All of its
+behaviour is unchanged: play and pause, the space bar shortcut, phase labels,
+and retired shading at the cursor date. The bottom edge of the window belongs
+to the graph.
+
+On a wide screen everything is on the surface: search, the view selector, the
+*Colour by* selector, *Show All* / *Reset View* / *Refresh Data* / *Chat with
+AI*, the layout, index, status and type chip rows, the timeline, the
+breadcrumb, and the legend over the canvas.
 
 Below 769px (phones) the same controls are still all there, just folded up so the
 graph gets the screen:
@@ -371,18 +420,132 @@ graph gets the screen:
 | Control | Where it goes |
 |---|---|
 | Search | stays in the header |
-| Status + type chips | behind the **Filters** button; the panel overlays the graph |
+| Layout, Index, status and type chips, timeline | behind the **Filters** button; the panel overlays the graph |
 | Legend | behind the **Legend** button; overlays the graph, closed by default |
 | Colour by, Show All, Reset View, Refresh Data, Chat with AI | behind the **⋮** overflow button |
+| Network / Index switch | also floats on the canvas, so it stays reachable with Filters shut |
 | Breadcrumb | hidden until you have actually walked a path |
 | Node details | a bottom sheet with its own scroll and a close (×) button |
-| Timeline | still pinned to the bottom, compacted to the play button, scrubber and date |
 
-The **Filters** button reads `Filters (12 of 17)` whenever any chip is off, so a
-shut panel can never be the unexplained reason nodes are missing. One overlay is
-open at a time; `Esc`, a tap on bare canvas, or opening a node closes them. All
-three toggles are real buttons with `aria-expanded`, so they work from the
-keyboard.
+On a phone the ordered grid is transposed, with type running down and date
+running across, and node captions are not drawn. Text arrives through search,
+which re-frames on the matches, and through tapping a node. The **Filters**
+button reads `Filters (12 of 17)` whenever any chip is off, so a shut panel
+can never be the unexplained reason nodes are missing. One overlay is open at
+a time; `Esc`, a tap on bare canvas, or opening a node closes them. All three
+toggles are real buttons with `aria-expanded`, so they work from the keyboard.
+
+#### Threads view
+
+The view selector in the header offers a second reading called Threads. It
+draws the same nodes and edges, coloured by readiness instead of status.
+Readiness answers a different question: not whether a claim stands, but
+whether work on it can move and what that would cost. The classes come from an
+optional file at `_data/threads.json`. The viewer classifies nothing on its
+own. It renders what the file says, including the file wording as the
+justification in the details panel.
+
+| Class | Means |
+|---|---|
+| `answered-unrecorded` | The evidence is already on disk and the record has not caught up |
+| `unblocked` | Was blocked, and the blocker no longer holds |
+| `answerable-from-disk` | Inputs are committed and the answer has not been extracted yet |
+| `needs-compute` | Open, and answering it takes a fresh run |
+| `blocked` | A named blocker still holds, or cannot be settled from the files |
+| `frontier` | Nothing downstream builds on it yet |
+| `undeveloped` | Introduced and dropped, with little or no epistemic connection |
+
+Nodes the file does not mention stay visible in a neutral colour at reduced
+strength. Threads swaps the status chip row for a readiness chip row and keeps
+the type chips. It has no timeline and no Colour by control, because readiness
+is a statement about the present and colour is the point of the view.
+
+`blocks` and `blocked-by` edges are drawn thick and dashed in this view. A
+blocker named in the report that has no node of its own in the graph, such as
+an external task or a missing input, is drawn as a synthesised hub node sized
+by how many claims it gates, with an edge to each gated claim. A ranked list
+at the top right carries the report `low_hanging_fruit` entries in the report
+order, cheapest first. Clicking an entry opens that node and narrows the graph
+to it and its neighbours. On a phone the same list appears inside the Legend
+panel. Reset View clears the focus.
+
+If `_data/threads.json` is missing or unreadable, Threads still draws. Every
+node is neutral, the legend says no report was loaded, and the console carries
+one warning rather than an error. The evidence view is unaffected either way,
+apart from the entry points that depend on the file, which are hidden.
+
+A minimal report file has this shape. Every section is optional, and claim
+references may be plain id strings or objects with a `claim` field.
+
+```json
+{
+  "metadata": {"title": "Open threads", "generator": "project report builder"},
+  "open_threads": [
+    {"claim": "q-example", "verdict": "still-blocked", "reason": "Waiting on a rerun slot."}
+  ],
+  "blockers": [
+    {"key": "ext-task-1", "label": "External task 1",
+     "gates": [{"claim": "q-example", "quotes": ["blocked on the external task"]}]}
+  ],
+  "low_hanging_fruit": [
+    {"claim": "q-example", "rank": 1, "tier_name": "schedule", "cheap": true}
+  ]
+}
+```
+
+Accepted verdict values on open thread entries are `answered-on-disk`,
+`newly-unblocked`, `answerable-from-disk`, `needs-compute`, `still-blocked`
+and `cannot-determine`. An entry may also carry a readiness class directly in
+a `readiness` field. The file may also carry `answered_but_unrecorded`,
+`frontier`, `undeveloped`, `execution_ledger`, `counts` and `unreferenced`
+sections. The viewer reads each one when present and ignores it when absent.
+
+#### Checking a graph from the command line
+
+Two standard library tools ship in `core/` for use in scripts and in CI. Run
+them from the repository root.
+
+The validator checks one graph file and prints one readable line per problem.
+
+```powershell
+python -m core.validate_evidence _data/entities.json --root . --threads _data/threads.json
+```
+
+It checks that ids are unique, that every edge endpoint and evidence entry
+resolves, that claim, run and source types and every status value come from
+the vocabularies in this readme, that each claim status is allowed for its
+claim type, that edge types are in the vocabulary, that edge descriptions are
+non-empty plain text, and that dates are ISO dates. With `--root` it also
+checks that local `doc_ref`, `path`, `script` and `output_dir` values exist
+under that directory, rejects paths that escape it, and verifies a `sha256`
+field, when present, against the first referenced file. With `--threads` it
+checks that every claim reference in the report file resolves and that verdict
+and readiness values are known. A valid graph prints a VALID summary line and
+exits 0. Problems exit 1. An unreadable file exits 2.
+
+The query tool answers questions about one graph file without opening the
+viewer.
+
+```powershell
+python -m core.graph_query _data/entities.json summary
+python -m core.graph_query _data/entities.json node h-example
+python -m core.graph_query _data/entities.json search "search words"
+python -m core.graph_query _data/entities.json trail h-example --depth 3 --direction both --family all
+python -m core.graph_query _data/entities.json --threads _data/threads.json slice blocked
+```
+
+`summary` counts nodes and edges by type, status and family. `node` shows one
+node with its incoming and outgoing edges. `search` matches labels, ids,
+descriptions and paths. `trail` walks recorded edges from one node. Depth
+defaults to 3. Direction is `in`, `out` or `both`. Family is `epistemic`,
+`structural` or `all`. The walk is safe on cyclic graphs, and every edge is
+printed with its description and document references. A trail lists only
+recorded edges. The output says so in a closing note, because a missing edge
+is never proof that no dependency exists outside the graph. `slice` lists one
+named subset: `claims`, `questions`, `open`, `changed` or `blocked`. The last
+three mean the same thing as the matching entry chips in the viewer. Add
+`--json` in any position for machine-readable output. An unknown node id
+exits 1. An unreadable file exits 2.
 
 ## Worked example: how a claim moves
 
@@ -390,7 +553,7 @@ keyboard.
 2026-03-01  h-fingerprint            untested   (stated, no runs yet)
 2026-04-02  run-02-baseline  --tests-->        h-fingerprint  ->  open
 2026-05-10  f4-seed-variance --supports-->     h-fingerprint  ->  supported
-2026-06-14  f9-divine-period-2 --qualifies-->  h-fingerprint  ->  qualified
+2026-06-14  f9-signal-period-2 --qualifies-->  h-fingerprint  ->  qualified
 2026-07-01  null-shuffled-prompts --refutes--> f4-seed-variance -> refuted
                                     ...which leaves h-fingerprint qualified,
                                     now resting on F9 alone.
@@ -433,7 +596,7 @@ gemini_context:
   and imagined questions is worse than one with no questions in it.
 - Set `asserted` on every claim and every epistemic edge, or the timeline is dead.
 - Never delete a refuted claim - set `status: refuted` and draw the `refutes` edge.
-- Use `retires` + `retired` date for questions that dissolved; use `supersedes` when a
+- Use `retires` + `retired` date for questions that closed; use `supersedes` when a
   newer claim replaces an older one wholesale.
 - `tests` before you know the answer; `supports` / `refutes` once you do. Keeping both
   edges shows what was attempted, not just what worked.
